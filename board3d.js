@@ -35,10 +35,10 @@
     return canvasTexture(194 * S, 162 * S, function (g) {
       g.scale(S, S);
       g.translate(22, 20);
-      g.fillStyle = "#c9ced8"; g.fillRect(-22, -20, 194, 162);
-      g.fillStyle = "#e6c58c"; g.fillRect(0, 0, 150, 140);
-      g.fillStyle = "#d29f5c"; g.fillRect(50.5, 0, 49, 58);
-      g.strokeStyle = "#fff"; g.lineWidth = 0.9;
+      g.fillStyle = "#1a1210"; g.fillRect(-22, -20, 194, 162);
+      g.fillStyle = "#2e1e14"; g.fillRect(0, 0, 150, 140);
+      g.fillStyle = "#3b2618"; g.fillRect(50.5, 0, 49, 58);
+      g.strokeStyle = "#c4c6cc"; g.lineWidth = 0.8;
       g.strokeRect(0, 0, 150, 140);
       [
         "M50.5 0 L50.5 58 L99.5 58 L99.5 0",
@@ -57,7 +57,7 @@
     floor.rotation.x = -Math.PI / 2;
     // ゴール（リム 3.05m、エンドラインから 1.575m）
     mesh(new T.BoxGeometry(1.8, 1.05, 0.04), new T.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }), scene, 0, 3.425, 1.2);
-    var frame = mat(0x333333);
+    var frame = mat(0x555a66);
     mesh(new T.BoxGeometry(0.59, 0.03, 0.02), frame, scene, 0, 3.5, 1.23);
     mesh(new T.BoxGeometry(0.03, 0.45, 0.02), frame, scene, -0.295, 3.28, 1.23);
     mesh(new T.BoxGeometry(0.03, 0.45, 0.02), frame, scene, 0.295, 3.28, 1.23);
@@ -69,14 +69,44 @@
     mesh(new T.BoxGeometry(0.1, 0.1, 3.2), frame, scene, 0, 3.3, -0.42);
   }
 
-  /* ---------- 人形（身長 約165cm）。関節ごとに分けて、あとで動かせるようにする ---------- */
-  function limb(parent, x, y, upperLen, lowerLen, r, upperMat, lowerMat) {
+  /* ---------- 人形：丸い端の棒をつないだ一色のデッサン人形（身長 約170cm） ----------
+   * 関節ごとに分けて、あとで動かせるようにする。色は画面で指定どおりに見えるよう変換する。
+   */
+  var HIP = 0.84, WAIST = 0.9, THIGH = 0.38, SHIN = 0.36, ANKLE = 0.1;
+  var geoCache = {};
+  function geo(key, make) { return geoCache[key] || (geoCache[key] = make()); } // 形は全員で使い回す
+  function capsule(r, len) { return geo("c" + r + "/" + len, function () { return new T.CapsuleGeometry(r, len, 6, 14); }); }
+  function sphere(r) { return geo("s" + r, function () { return new T.SphereGeometry(r, 20, 14); }); }
+  function solid(color) { return mat(new T.Color(color).convertSRGBToLinear()); }
+
+  function limb(parent, x, y, upperLen, lowerLen, r1, r2, material) {
     var root = new T.Group(); root.position.set(x, y, 0); parent.add(root);
-    mesh(new T.CylinderGeometry(r, r * 0.85, upperLen, 10), upperMat, root, 0, -upperLen / 2, 0);
+    mesh(capsule(r1, upperLen - 0.02), material, root, 0, -upperLen / 2, 0);
     var joint = new T.Group(); joint.position.y = -upperLen; root.add(joint);
-    mesh(new T.SphereGeometry(r * 0.85, 10, 8), lowerMat, joint);
-    mesh(new T.CylinderGeometry(r * 0.8, r * 0.6, lowerLen, 10), lowerMat, joint, 0, -lowerLen / 2, 0);
+    mesh(capsule(r2, lowerLen - 0.01), material, joint, 0, -lowerLen / 2, 0);
     return { root: root, joint: joint, end: -lowerLen };
+  }
+
+  function hand(arm, side, material) {
+    var h = new T.Group(); h.position.y = arm.end - 0.045; arm.joint.add(h);
+    mesh(sphere(0.05), material, h).scale.set(0.55, 1.1, 0.95);
+    for (var i = 0; i < 4; i++) mesh(capsule(0.014, 0.055), material, h, 0, -0.07, (i - 1.5) * 0.026);
+    var thumb = mesh(capsule(0.016, 0.035), material, h, -side * 0.012, -0.025, 0.055);
+    thumb.rotation.x = -0.7;
+    return h;
+  }
+
+  var shadowTex = null;
+  function contactShadow(root) {
+    shadowTex = shadowTex || canvasTexture(128, 128, function (c) {
+      var g = c.createRadialGradient(64, 64, 6, 64, 64, 64);
+      g.addColorStop(0, "rgba(0,0,0,0.85)"); g.addColorStop(0.65, "rgba(0,0,0,0.5)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+    });
+    var m = mesh(geo("shadow", function () { return new T.PlaneGeometry(1.0, 0.9); }),
+      new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }), root, 0, 0.006, 0);
+    m.rotation.x = -Math.PI / 2;
+    return m;
   }
 
   function numberPlate(text, color, w, h) {
@@ -89,59 +119,62 @@
     });
   }
 
+  var TAG_W = 0.8;
+  function nameTagTexture(text, color) {
+    return canvasTexture(160, 80, function (c) {
+      c.font = "bold 46px sans-serif";
+      var w = Math.min(156, c.measureText(text).width + 30), x = (160 - w) / 2, r = 12;
+      c.beginPath();
+      c.moveTo(x + r, 6);
+      c.arcTo(x + w, 6, x + w, 74, r); c.arcTo(x + w, 74, x, 74, r);
+      c.arcTo(x, 74, x, 6, r); c.arcTo(x, 6, x + w, 6, r);
+      c.fillStyle = color; c.fill();
+      c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 80, 42);
+    });
+  }
+
   function makePlayer(label, defense) {
-    var shirt = mat(defense ? 0xf4f4f5 : 0x1d4ed8), pants = mat(defense ? 0xdc2626 : 0x172554);
-    var skin = mat(0xe8b890), shoe = mat(0x222222), hair = mat(0x2b1d14);
-    var ink = defense ? "#dc2626" : "#ffffff";
+    var body = solid(defense ? 0x39425a : 0xe6e8ee); // 守備は濃紺、攻撃は白
     var root = new T.Group();
     var g = new T.Group(); root.add(g); // 体（札と足元の輪は root に置く）
 
-    var torso = mesh(new T.CylinderGeometry(0.19, 0.15, 0.54, 14), shirt, g, 0, 1.13, 0);
-    torso.scale.z = 0.62;
-    mesh(new T.CylinderGeometry(0.152, 0.16, 0.14, 14), pants, g, 0, 0.82, 0).scale.z = 0.66;
-    // 背番号（前と後ろ）
-    var plate = numberPlate(label, ink);
-    mesh(new T.PlaneGeometry(0.24, 0.24), plate, g, 0, 1.2, 0.122);
-    var back = mesh(new T.PlaneGeometry(0.3, 0.3), plate, g, 0, 1.2, -0.122);
-    back.rotation.y = Math.PI;
+    mesh(capsule(0.115, 0.1), body, g, 0, HIP, 0).rotation.z = Math.PI / 2;
+    // 腰から上は別のまとまりにして、脚を動かさずに上体だけ倒せるようにする
+    var upper = new T.Group(); upper.position.y = WAIST; g.add(upper);
+    mesh(capsule(0.112, 0.09), body, upper, 0, 0.08, 0);
+    mesh(capsule(0.15, 0.13), body, upper, 0, 0.27, 0).scale.set(1.08, 1, 0.74);
+    mesh(capsule(0.042, 0.06), body, upper, 0, 0.5, 0.005);
+    var head = new T.Group(); head.position.y = 0.65; upper.add(head);
+    mesh(sphere(0.12), body, head).scale.set(0.95, 1.05, 1);
 
-    var head = new T.Group(); head.position.y = 1.5; g.add(head);
-    mesh(new T.CylinderGeometry(0.045, 0.05, 0.08, 10), skin, head, 0, -0.07, 0);
-    mesh(new T.SphereGeometry(0.11, 18, 14), skin, head, 0, 0.04, 0);
-    mesh(new T.SphereGeometry(0.115, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.45), hair, head, 0, 0.05, -0.01).rotation.x = -0.25;
-    mesh(new T.SphereGeometry(0.015, 8, 6), hair, head, -0.038, 0.05, 0.102);
-    mesh(new T.SphereGeometry(0.015, 8, 6), hair, head, 0.038, 0.05, 0.102);
-
-    var parts = { head: head, arms: [], legs: [] };
+    var parts = { head: head, upper: upper, arms: [], legs: [], feet: [], hands: [] };
     [-1, 1].forEach(function (s) {
-      mesh(new T.SphereGeometry(0.066, 10, 8), shirt, g, s * 0.2, 1.34, 0);
-      var arm = limb(g, s * 0.23, 1.34, 0.29, 0.27, 0.047, skin, skin);
+      mesh(sphere(0.072), body, upper, s * 0.2, 0.42, 0);
+      var arm = limb(upper, s * 0.215, 0.42, 0.29, 0.27, 0.058, 0.05, body);
       arm.root.rotation.z = s * 0.12;
       arm.joint.rotation.x = -0.25;
-      mesh(new T.SphereGeometry(0.045, 10, 8), skin, arm.joint, 0, arm.end, 0);
+      parts.hands.push(hand(arm, s, body));
       parts.arms.push(arm);
-      var leg = limb(g, s * 0.095, 0.8, 0.39, 0.37, 0.076, pants, skin);
-      mesh(new T.BoxGeometry(0.11, 0.08, 0.24), shoe, leg.joint, 0, leg.end - 0.005, 0.05);
+      var leg = limb(g, s * 0.11, HIP - 0.02, THIGH, SHIN, 0.08, 0.064, body);
+      var ankle = new T.Group(); ankle.position.y = leg.end; leg.joint.add(ankle);
+      mesh(capsule(0.06, 0.13), body, ankle, 0, -0.038, 0.05).rotation.x = Math.PI / 2;
       parts.legs.push(leg);
+      parts.feet.push(ankle);
     });
+    var shadow = contactShadow(root);
 
-    // 頭の上の番号札（遠くからでも分かるように）
-    var tag = new T.Sprite(new T.SpriteMaterial({
-      depthTest: false,
-      map: canvasTexture(128, 128, function (c) {
-        c.beginPath(); c.arc(64, 64, 58, 0, Math.PI * 2);
-        c.fillStyle = defense ? "#fff" : "#1d4ed8"; c.fill();
-        c.lineWidth = 8; c.strokeStyle = defense ? "#dc2626" : "#fff"; c.stroke();
-        c.fillStyle = defense ? "#dc2626" : "#fff"; c.font = "bold " + (label.length > 1 ? 58 : 76) + "px sans-serif";
-        c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, 64, 68);
-      })
-    }));
-    tag.scale.set(0.38, 0.38, 1);
+    // 頭の上の名札。選んだ選手は緑の「自分」に差し替える
+    var names = {
+      normal: nameTagTexture(defense ? label : "O" + label, defense ? "#dc2626" : "#1d4ed8"),
+      mine: nameTagTexture("自分", "#15803d")
+    };
+    var tag = new T.Sprite(new T.SpriteMaterial({ depthTest: false, map: names.normal }));
+    tag.scale.set(TAG_W, TAG_W / 2, 1);
     tag.position.y = 1.93;
     tag.renderOrder = 2;
     root.add(tag);
 
-    var ring = mesh(new T.RingGeometry(0.34, 0.45, 32), new T.MeshBasicMaterial({ color: 0xf59e0b }), root, 0, 0.012, 0);
+    var ring = mesh(new T.RingGeometry(0.34, 0.45, 32), new T.MeshBasicMaterial({ color: 0x22c55e }), root, 0, 0.012, 0);
     ring.rotation.x = -Math.PI / 2;
     ring.visible = false;
 
@@ -161,7 +194,7 @@
     ib.visible = false;
     root.add(ib);
 
-    root.userData = { parts: parts, body: g, ring: ring, ib: ib, tag: tag };
+    root.userData = { parts: parts, body: g, ring: ring, shadow: shadow, ib: ib, tag: tag, names: names };
     return root;
   }
 
@@ -178,23 +211,33 @@
       leg.joint.rotation.x = c * 2 + bend;
       leg.root.rotation.z = (i ? 1 : -1) * (p.wide || 0);
     });
-    u.drop = -0.76 * (1 - Math.cos(c)) - 0.76 * (1 - Math.cos(p.wide || 0));
-    u.body.position.y = u.drop + Math.abs(Math.cos(ph)) * 0.05 * run;
-    u.body.rotation.x = c * 0.25 + run * 0.12;
+    var lean = c * 0.8 + run * 0.14;
+        var low = Math.min.apply(null, u.parts.legs.map(function (leg) {
+      var th = leg.root.rotation.x, kn = th + leg.joint.rotation.x;
+      return HIP - 0.02 - (THIGH * Math.cos(th) + SHIN * Math.cos(kn)) * Math.cos(leg.root.rotation.z);
+    }));
+    u.drop = ANKLE - low;
+    u.body.position.y = u.drop + Math.abs(Math.cos(ph)) * 0.03 * run;
+    u.parts.upper.rotation.x = lean;
+    u.parts.head.rotation.x = -lean * 0.7; // 顔は前を向く
+    u.parts.legs.forEach(function (leg, i) {
+      u.parts.feet[i].rotation.set(-(leg.root.rotation.x + leg.joint.rotation.x), 0, -leg.root.rotation.z);
+    });
     u.parts.arms.forEach(function (arm, i) {
       var side = i ? 1 : -1, swing = Math.sin(ph) * (i ? 1 : -1);
       var a = (p.arms && p.arms[i]) || { x: -swing * 0.8 * run, z: 0.12, e: -0.25 - 0.9 * run };
-      arm.root.rotation.x = a.x;
+      arm.root.rotation.x = a.x - lean; // 上体を倒しても腕の向きは変えない
       arm.root.rotation.z = side * a.z;
       arm.joint.rotation.x = a.e;
+      u.parts.hands[i].rotation.y = a.turn ? (i ? -1 : 1) * a.turn : 0;
     });
   }
 
   var ARMS_HOLD = { x: -0.5, z: -0.08, e: -1.2 };   // 胸の前でボールを持つ
   var ARMS_PUSH = { x: -1.35, z: 0.02, e: -0.15 };  // パスを出した直後
   var ARMS_CATCH = { x: -1.1, z: 0.05, e: -0.6 };   // 受ける
-  var ARMS_SHOOT = { x: -2.7, z: 0.05, e: -0.35 };  // シュート
-  var ARMS_SCREEN = { x: -0.35, z: -0.28, e: -1.6 }; // スクリーン（体の前で組む）
+  var ARMS_SHOOT = { x: -2.7, z: 0.05, e: -0.35, turn: Math.PI / 2 };  // シュート
+  var ARMS_SCREEN = { x: -0.4, z: -0.24, e: -0.6 }; // スクリーン（体の前で組む）
   var ARMS_GUARD = { x: -0.35, z: 0.95, e: -0.5 };  // 守備の構え
 
   function fade(g, on) {
@@ -202,7 +245,7 @@
     g.userData.faded = on;
     g.traverse(function (c) {
       var m = c.material;
-      if (!m || c === g.userData.ring) return;
+      if (!m || c === g.userData.ring || c === g.userData.shadow) return;
       if (m.userData.base === undefined) m.userData.base = m.transparent;
       m.transparent = on || m.userData.base;
       m.opacity = on ? 0.25 : 1;
@@ -223,6 +266,19 @@
     return dx * dx + dz * dz > 0.01 ? Math.atan2(dx, dz) : fallback;
   }
 
+  // 星（毎回同じ場所）
+  function addStars(scene) {
+    var pts = [], seed = 7;
+    function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 320; i++) {
+      var a = rand() * Math.PI * 2;
+      pts.push(Math.cos(a) * 32, rand() * 18, Math.sin(a) * 32 + 6);
+    }
+    var g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
+    scene.add(new T.Points(g, new T.PointsMaterial({ color: 0x8b93a3, size: 0.12 })));
+  }
+
   /* ---------- 画面 ---------- */
   function View() {
     var self = this;
@@ -230,9 +286,14 @@
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.outputEncoding = T.sRGBEncoding;
     this.scene = new T.Scene();
-    this.scene.background = new T.Color(0x1f2a44);
-    this.scene.add(new T.HemisphereLight(0xffffff, 0x8a7a66, 0.95));
-    var sun = new T.DirectionalLight(0xffffff, 0.35);
+    this.scene.background = canvasTexture(4, 256, function (g) {
+      var grad = g.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, "#07080c"); grad.addColorStop(0.55, "#1b1310"); grad.addColorStop(1, "#2c1c12");
+      g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
+    });
+    addStars(this.scene);
+    this.scene.add(new T.HemisphereLight(0xffffff, 0x6a5a4e, 0.8));
+    var sun = new T.DirectionalLight(0xffffff, 0.5);
     sun.position.set(-4, 10, 12);
     this.scene.add(sun);
     this.camera = new T.PerspectiveCamera(40, 1.2, 0.1, 200);
@@ -251,6 +312,7 @@
     this.eye = null;
     this.paths = new T.Group(); this.scene.add(this.paths);
     this.label = document.createElement("div"); this.label.className = "view3d-label"; this.label.hidden = true;
+    this.caption = document.createElement("div"); this.caption.className = "view3d-caption";
     this.renderer.domElement.addEventListener("webglcontextrestored", function () { setTimeout(function () { self.render(); }, 0); });
     this.bindPointer(this.renderer.domElement);
     this.resizer = window.ResizeObserver ? new ResizeObserver(function () { self.render(); }) : null;
@@ -292,6 +354,7 @@
     this.container = container;
     container.appendChild(this.renderer.domElement);
     container.appendChild(this.label);
+    container.appendChild(this.caption);
     if (this.resizer) { this.resizer.disconnect(); this.resizer.observe(container); }
   };
 
@@ -319,6 +382,8 @@
       this.shot = t >= 1 && !justEnded ? 1 : 0;
     }
     var step = k > 0 ? board.d.steps[k - 1] : null;
+    // 字幕は右の欄の見出しと同じ文
+    this.caption.textContent = step ? step.label : "まず5人の位置とボールを確認しよう";
     if (justEnded && step && step.shot) {
       var t0 = null;
       var frame = function (now) {
@@ -377,17 +442,18 @@
 
       // ボールを持つ人はゴールを、コート外の人はコートの中を、ほかはボールを向く
       var face = yaw(q, holds ? (outside ? [0, 6] : rim) : ballGround, g.rotation.y);
-      var ps = { run: 0, phase: 0, crouch: 0.08 };
+      var ps = { run: 0, phase: 0, crouch: holds ? 0.45 : 0.25 };
       if (mo) {
         ps.run = mo.run;
+        ps.crouch += (0.2 - ps.crouch) * mo.run;
         ps.phase = mo.dist * 3.6;
         face = turn(face, mo.dir, mo.run);
       }
       if (holds) ps.arms = [ARMS_HOLD, ARMS_HOLD];
       if (mv && mv.type === "dribble" && holds && mo && mo.run > 0) {
         var beat = Math.abs(Math.cos(mo.dist * 2.6));
-        ps.arms = [{ x: -0.45 - 0.25 * beat, z: 0.25, e: -0.7 - 0.3 * beat }, null];
-        dribble = { y: 0.13 + 0.75 * beat };
+        ps.arms = [{ x: -0.35 - 0.25 * beat, z: 0.3, e: -0.6 - 0.35 * beat, turn: Math.PI / 2 }, null];
+        dribble = { beat: beat };
       }
       // スクリーン：着いたら足を開いて止まり、味方が来る方を向く
       var setting = mv ? mv.type === "screen" && !(mo && mo.run > 0.5) && f.um > 0.5 : !!f.screening[p] && p !== f.holder && p !== shooter;
@@ -406,7 +472,12 @@
       }
       g.rotation.y = face;
       pose(g, ps);
+      // シュートは小さく跳ぶ
+      var jump = p === shooter ? Math.sin(Math.PI * Math.min(1, self.shot / 0.6)) * 0.22 : 0;
+      g.userData.body.position.y += jump;
+      g.userData.jump = jump;
       g.userData.ring.visible = o.mode === "me" && o.focus === p;
+      g.userData.tag.material.map = g.userData.ring.visible ? g.userData.names.mine : g.userData.names.normal;
       g.userData.ib.visible = p === board.states.inbounder;
     });
 
@@ -420,6 +491,7 @@
       g.rotation.y = face;
       pose(g, { run: run * (far ? 1 : 0.5), phase: mo ? mo.dist * (far ? 3.6 : 6) : 0, crouch: far ? 0.15 : 0.4, wide: far ? 0 : 0.18, arms: far ? null : [ARMS_GUARD, ARMS_GUARD] });
       g.userData.ring.visible = o.dfocus === id;
+      g.userData.tag.material.map = o.dfocus === id ? g.userData.names.mine : g.userData.names.normal;
     });
     // 守備が長い距離を動くか（走る）短い距離か（スライド）の判定用
     function m0(id) { var r; f.dmoves.forEach(function (m) { if (m.id === id) r = X(m.from); }); return r; }
@@ -447,12 +519,12 @@
     if (!pov || moving) {
       f.moves.forEach(function (m) {
         var mine = m.p === me;
-        add(f.paths[m.p], m.type === "screen", mine ? 0xea580c : 0x334155, mine ? 0.16 : 0.07);
+        add(f.paths[m.p], m.type === "screen", mine ? 0xea580c : 0x94a3b8, mine ? 0.16 : 0.07);
         if (mine) note = "橙の矢印：今の自分の動き";
       });
       f.dmoves.forEach(function (m) {
         var mine = m.id === myD;
-        add([m.from].concat(m.via || []).concat([m.to]), false, mine ? 0xea580c : 0xdc2626, mine ? 0.16 : 0.05);
+        add([m.from].concat(m.via || []).concat([m.to]), false, mine ? 0xea580c : 0xef4444, mine ? 0.16 : 0.05);
         if (mine) note = "橙の矢印：今の自分の動き";
       });
     } else if (k < d.steps.length && !o.noPreview) {
@@ -478,11 +550,11 @@
     ((f.step && f.step.options) || []).forEach(function (op) {
       if (!f.pos[op.from] || !f.pos[op.to]) return;
       var mine = op.from === me || op.to === me;
-      list.push({ pts: [X(f.pos[op.from]), X(f.pos[op.to])], color: 0x0f9d58, width: mine ? 0.11 : 0.06, dashed: true, faint: f.t < 1 });
+      list.push({ pts: [X(f.pos[op.from]), X(f.pos[op.to])], color: 0x22c55e, width: mine ? 0.11 : 0.06, dashed: true, faint: f.t < 1 });
       if (mine) note = (note ? note + "／" : "") + "緑の点線：パスの選択肢";
     });
     if (f.step && f.step.shot && f.pos[f.step.shot] && f.t >= 1)
-      list.push({ pts: [X(f.pos[f.step.shot]), [0, 1.575]], color: 0xc0392b, width: 0.07, dashed: true });
+      list.push({ pts: [X(f.pos[f.step.shot]), [0, 1.575]], color: 0xef4444, width: 0.07, dashed: true });
     this.note = note;
 
     var key = JSON.stringify(list);
@@ -531,7 +603,8 @@
     Object.keys(players).forEach(function (key) {
       var u = players[key].userData, self = players[key] === me;
       u.body.visible = !self; u.tag.visible = !self;
-      u.tag.scale.setScalar(me ? 0.26 : 0.38);
+      var tw = me ? TAG_W * 0.7 : TAG_W;
+      u.tag.scale.set(tw, tw / 2, 1);
       if (self) { u.ring.visible = false; u.ib.visible = false; }
     });
     Object.keys(players).forEach(function (key) {
@@ -560,14 +633,17 @@
 
   View.prototype.placeBall = function (f, X, shooter, dribble) {
     var ball = this.ball, players = this.players;
-    // 選手から見て front（前）・side（右）の位置
-    function near(p, front, side, y) {
-      var g = players["O" + p], r = g.rotation.y;
-      return new T.Vector3(g.position.x + Math.sin(r) * front - Math.cos(r) * side, y, g.position.z + Math.cos(r) * front + Math.sin(r) * side);
+    // 手のひらの位置（i：0=右、1=左）
+    function palm(p, i) {
+      var g = players["O" + p];
+      g.updateMatrixWorld(true);
+      return g.userData.parts.hands[i].getWorldPosition(new T.Vector3());
     }
+    function hands(p) { return palm(p, 0).add(palm(p, 1)).multiplyScalar(0.5); }
     ball.visible = true;
-    if (shooter) { // 頭の上からリングへ弧を描き、ネットを通って落ちる
-      var from = near(shooter, 0.22, 0, 2.0), to = new T.Vector3(0, 3.05, 1.575);
+    if (shooter) { // 両手の上からリングへ弧を描き、ネットを通って落ちる
+      var from = hands(shooter), to = new T.Vector3(0, 3.05, 1.575);
+      from.y += 0.32 - players["O" + shooter].userData.jump; // 一番高い所から放す
       // 前半でリングへ、そのあとネットを通って床に落ち、少し弾んで止まる
       var u = this.shot;
       if (u < 0.55) {
@@ -584,11 +660,20 @@
       var pa = f.flight.pass, u2 = f.flight.u;
       var a = X(f.pos[pa.from]), b = X(f.pos[pa.to]), q = X(f.flight.at);
       var lift = pa.type === "lob" ? 2.2 : pa.type === "handoff" ? 0 : Math.min(0.6, Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.07);
-      ball.position.set(q[0], (pa.type === "handoff" ? 1.0 : 1.2) + Math.sin(Math.PI * u2) * lift, q[1]);
+      // 出した手から受ける手へ、高さと体の中心からのずれを少しずつ移す
+      var h0 = players["O" + pa.from] ? hands(pa.from) : new T.Vector3(a[0], 1.1, a[1]);
+      var h1 = players["O" + pa.to] ? hands(pa.to) : new T.Vector3(b[0], 1.1, b[1]);
+      ball.position.set(
+        q[0] + (h0.x - a[0]) * (1 - u2) + (h1.x - b[0]) * u2,
+        h0.y + (h1.y - h0.y) * u2 + Math.sin(Math.PI * u2) * lift,
+        q[1] + (h0.z - a[1]) * (1 - u2) + (h1.z - b[1]) * u2);
       return;
     }
     if (!f.holder || !players["O" + f.holder] || !players["O" + f.holder].visible) { ball.visible = false; return; }
-    ball.position.copy(dribble ? near(f.holder, 0.28, 0.3, dribble.y) : near(f.holder, 0.36, 0, 1.1));
+    if (dribble) { // 右手の下で床まで弾む
+      var hand = palm(f.holder, 0);
+      ball.position.set(hand.x, 0.123 + Math.max(0, hand.y - 0.143 - 0.123) * dribble.beat, hand.z);
+    } else ball.position.copy(hands(f.holder));
   };
 
   // 目線はゆっくり向きを変える（急に回ると酔うため）
