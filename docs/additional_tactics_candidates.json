@@ -1,0 +1,1254 @@
+{
+ "meta": {
+  "title": "追加戦術 候補一覧（Phase 1）",
+  "created": "2026-10-01",
+  "note": "調査候補のみ。実装済みデータではない。アプリは読み込まない。元資料の画像はコピーしておらず、図のファイル名は確認箇所の記録のみ。",
+  "status_legend": {
+   "movement_confirmed": "本文または図で動きを確認できた",
+   "five_positions_confirmed": "5人（BLOB/SLOB は コート4人＋スローイン担当）の初期配置を図で確認できた",
+   "inbounder_confirmed": "スローイン担当を図で確認できた（ハーフコートは対象外=false）",
+   "phase2_batch": "1=Phase 2 で最初に実装する候補、2=2回目、null=保留"
+  }
+ },
+ "candidates": [
+  {
+   "id": "BLOB-07",
+   "name": "Stack 1",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack 1\"",
+   "source_figures": [
+    "OBStack1.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "図で O5 がスローイン担当、右レーンライン上に O1・O2・O3・O4 の縦並びを確認。本文に O1/O2 が左右に開く・O3 がゴール下へ・O4 がセーフティ・O5 が入った後ローポストへ、と5人分の記述あり。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "BLOB-08",
+   "name": "Stack 2 (Double Stack)",
+   "category": "BLOB",
+   "tags": [
+    "Stack",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "\"Stack-2\" or \"Double Stack\"（Diagram A〜C）",
+   "source_figures": [
+    "OBPlayDoubleStackA.GIF",
+    "OBPlayDoubleStackB.GIF",
+    "OBPlayDoubleStackC.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O3 がスローイン担当、O5/O2 が左ブロック側、O4/O1 が右ブロック側の二重スタックを確認。O4→O5 クロススクリーン、O1/O2 の V カット→コーナーが本文にある。スイッチ時の分岐（図C）あり。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-09",
+   "name": "Stack 3",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack 3\"",
+   "source_figures": [
+    "OBStack3.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "図で O5 がスローイン担当、左レーンライン上に O1・O2・O3・O4 を確認。O1/O2/O4 のトリプルスクリーンで O3 がショートコーナーへ、O5 はウィークサイドへリバウンド、O4 はセーフティ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "BLOB-10",
+   "name": "Stack 6",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack-6\"",
+   "source_figures": [
+    "OBStack6.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図で O3 がスローイン担当、ボールと反対の左レーンライン上に O5・O2・O4・O1 を確認。O5→ボールサイドブロック、O2→コーナー、O4→エルボー、O1 が O4 を回ってゴール下（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-11",
+   "name": "Stack Rub",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack Rub\"（Diagram A）",
+   "source_figures": [
+    "StackRubA.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "1",
+   "animation_status": "animatable",
+   "verification_note": "図で O1 がスローイン担当、右レーンライン上に O3・O2・O5・O4 を確認。O2→コーナー、O3→ショートコーナー、O5 のスクリーンで O4 がラブカット、スイッチ時は O5 がスリップ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "BLOB-12",
+   "name": "Stack 4",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Stack 4（会員限定）",
+   "source_figures": [],
+   "movement_confirmed": false,
+   "five_positions_confirmed": false,
+   "inbounder_confirmed": false,
+   "inbounder": null,
+   "animation_status": "needs_review",
+   "verification_note": "名前のみ確認。本文・図は有料会員限定で確認できない。",
+   "phase2_batch": null
+  },
+  {
+   "id": "BLOB-13",
+   "name": "Stack 5",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Stack 5（会員限定）",
+   "source_figures": [],
+   "movement_confirmed": false,
+   "five_positions_confirmed": false,
+   "inbounder_confirmed": false,
+   "inbounder": null,
+   "animation_status": "needs_review",
+   "verification_note": "名前と「スローイン担当 O5 がシュートする」という一文のみ確認。動き・図は会員限定。",
+   "phase2_batch": null
+  },
+  {
+   "id": "BLOB-14",
+   "name": "Stack Opposite",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Stack-Opposite（会員限定）",
+   "source_figures": [],
+   "movement_confirmed": false,
+   "five_positions_confirmed": false,
+   "inbounder_confirmed": false,
+   "inbounder": null,
+   "animation_status": "needs_review",
+   "verification_note": "名前と「ボールと反対のレーンラインにスタック」という一文のみ確認。動き・図は会員限定。",
+   "phase2_batch": null
+  },
+  {
+   "id": "BLOB-15",
+   "name": "MSU Clear",
+   "category": "BLOB",
+   "tags": [
+    "4-Low",
+    "Last Possession"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"MSU Clear\"",
+   "source_figures": [
+    "OBMSUclear.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "1",
+   "animation_status": "animatable",
+   "verification_note": "図で O1 がスローイン担当、O2 左コーナー・O4 左ブロック・O5 右ブロック・O3 右ウイングを確認。O1→O4 ロブ、O5 が左へクリア、キックアウトで O3（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-16",
+   "name": "Spread (Flat)",
+   "category": "BLOB",
+   "tags": [
+    "4-Low"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"Spread\" or \"Flat\"（Diagram A〜C）",
+   "source_figures": [
+    "OBspreadA.GIF",
+    "OBspreadB.GIF",
+    "OBspreadC.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O3 がスローイン担当、O2 左コーナー・O5 左ブロック・O4 右ブロック・O1 右コーナーを確認。O4→O5 スクリーン＆シール、O2 V カット→コーナー、O1 トップ、O3 はリバウンドまたはコーナー（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "BLOB-17",
+   "name": "4-Down",
+   "category": "BLOB",
+   "tags": [
+    "4-Low"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"4-Down\"",
+   "source_figures": [
+    "4Down.gif"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "図で O5 がスローイン担当、O1 左コーナー・O3 左ブロック・O2 右ブロック・O4 右コーナーを確認。内側2人がコーナー2人にスクリーン、O2 はコーナーへ、O3 はポイントへ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "BLOB-18",
+   "name": "Wildcat",
+   "category": "BLOB",
+   "tags": [
+    "4-Low",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"Wildcat\"（Diagram A〜C）",
+   "source_figures": [
+    "OBWildcatA.GIF",
+    "OBWildcatB.GIF",
+    "OBWildcatC.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O3 がスローイン担当、エンドライン沿いに O2・O1・O5・O4 を確認。O1/O5 のバックスクリーン、O2 へのロブ、O4 はフリースローラインへ、スイッチ時 O5 シール（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-19",
+   "name": "Bearcat",
+   "category": "BLOB",
+   "tags": [
+    "4-Low"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"Bearcat\"（Diagram 1・2）",
+   "source_figures": [
+    "OBBearcat1.png",
+    "OBBearcat2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "2",
+   "animation_status": "animatable",
+   "verification_note": "図1で O2 がスローイン担当、O3 左ウイング・O1 左エルボー付近・O5 右ブロック・O4 右ウイングを確認。O2→O1、O5/O4 のダブルスクリーンで O2 がコーナーへ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-20",
+   "name": "Blue",
+   "category": "BLOB",
+   "tags": [
+    "4-Low"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"Blue\"（Diagram A〜C）",
+   "source_figures": [
+    "OBBlueA.png",
+    "OBBlueB.png",
+    "OBBlueC.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "4",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O4 がスローイン担当、O1 左コーナー・O5 左ブロック・O3 右レーン・O2 右コーナーを確認。O4→O3→O5、O4 が O2 へバックスクリーン、ピン＆カット（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-21",
+   "name": "Wheel & Back",
+   "category": "BLOB",
+   "tags": [
+    "Backdoor"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Wheel and Back\"",
+   "source_figures": [
+    "WheelB.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "既存 BLOB-06（Wheel）の派生。専用図で O3 スローイン担当・O5/O4/O1/O2 の配置を確認。本文は O1 は通常どおり、O2 がカールのフェイクからバックカット、と差分のみ記述（他の選手は Wheel と同じ扱い）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-22",
+   "name": "3-Down",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"3-Down\"",
+   "source_figures": [
+    "OB3DownA.GIF",
+    "OB3DownB.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "図で O5 がスローイン担当、O3 左ウイング・O4 レーン内・O2 右ウイング・O1 フリースローライン付近を確認。O4→O1 バックスクリーン、スイッチ時 O4 ロール、O2 コーナー、O3 トップ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-23",
+   "name": "Down & Back",
+   "category": "BLOB",
+   "tags": [
+    "Backdoor"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Down & Back\"",
+   "source_figures": [
+    "OB3DownB.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "3-Down の派生。専用図あり。O4 がスクリーンに行くふりからボールへ戻る（本文）。他の選手は 3-Down と同じ図。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-24",
+   "name": "Pinball（対マンツーマン）",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Pinball\" Vs Man-to-Man（Diagram A〜C）",
+   "source_figures": [
+    "OBPinballA.GIF",
+    "OBPinballB.GIF",
+    "OBPinballC.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O3 がスローイン担当、O5 左ブロック・O4 右ブロック付近・O1/O2 がフリースローライン付近を確認。O4→O2 スクリーン、O5→O4 スクリーン・ザ・スクリーナー、第2段階でスタッガード（本文・図C）。ゾーン用は別 variant。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-25",
+   "name": "Tap Head One",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "\"Tap Head One\"（Diagram A〜C）",
+   "source_figures": [
+    "OBTapHeadPlaysA.png",
+    "OBTapHeadPlaysB.png",
+    "OBTapHeadPlaysC.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O3 がスローイン担当、O4 左エルボー・O5 右エルボー、その後ろに O1・O2 を確認。O2→O1 ラテラルスクリーン、O1 が O5 を回ってウイング、O2 が O4 を回る、O5→O4 ラテラル、O3 は左へ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-26",
+   "name": "Tap Head Two",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "\"Tap Head Two\"（Diagram D・E）",
+   "source_figures": [
+    "OBTapHeadPlaysD.png",
+    "OBTapHeadPlaysE.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "Tap Head One と同じ開始。O1 がレーンを下りてレイアップ、O2 が O5 を回ってウイング（本文・図D/E）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-27",
+   "name": "Baylor",
+   "category": "BLOB",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Baylor\"（Diagram 1・2）",
+   "source_figures": [
+    "OBBaylor1.png",
+    "OBBaylor2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図1で O3 がスローイン担当、O2 左、O4・O1・O5 がペイント横一列を確認。O2 がトリプルスクリーンを回る、O1 はトップへ、スイッチ時 O5 シール（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "BLOB-28",
+   "name": "Dallas",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Dallas\"（Diagram 1・2）",
+   "source_figures": [
+    "OBDallas1.png",
+    "OBDallas2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "4",
+   "animation_status": "animatable",
+   "verification_note": "図1で O4 がスローイン担当、O3 左ウイング・O2 左ブロック付近・O5 左エルボー・O1 右コーナーを確認。O2→O5 バックスクリーン、O2 トップでスローイン受け、O3 へハンドオフ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-29",
+   "name": "13",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"13\"（Diagram 1・2）",
+   "source_figures": [
+    "ob13-1.png",
+    "ob13-2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図1で O3 がスローイン担当、O2 左ウイング・O5 レーン中央・O1 右ウイング・O4 トップ（1-3 セット）を確認。O5→O4 バックスクリーン、O5/O1 のダブルで O2、O5 シール（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-30",
+   "name": "スクリーン・ザ・スクリーナー（FIBA例）",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.1 Baseline Out of Bounds「Screening the Screener」「The Safety Catch」（p.225〜226）",
+   "source_figures": [
+    "p.225 図3",
+    "p.226 図1・3"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図で 3 がスローイン担当。2 が 4 へスクリーン、1 が 4 へスクリーンした後 5 のスクリーンを使う（本文）。図が小さいため座標は概算（元図で要確認）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-31",
+   "name": "スペースを空けてカット（FIBA例）",
+   "category": "BLOB",
+   "tags": [
+    "Backdoor"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.1「clear the space」（p.227〜228）",
+   "source_figures": [
+    "p.227 図4",
+    "p.228 図1"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図で 3 がスローイン担当、4・2 がボールから離れて近いコーナーを空け、1 がそこへカット、5 はシールしてロブを狙う（本文）。守備の配置も図にある（source-specific defense の候補）。座標は概算。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "BLOB-32",
+   "name": "スローイン担当がシュート（FIBA例）",
+   "category": "BLOB",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.1「Inbound Player Shooting」（p.228）",
+   "source_figures": [
+    "p.228 図2"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図で 3 がスローイン担当、2 と 4 がスクリーンし 3 がどちらかのコーナーへ、5 はボール回しのために外へ（本文）。1 のパス先は図のみ（座標は概算）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "SLOB-09",
+   "name": "ジュニア向けサイドスローイン（FIBA例）",
+   "category": "SLOB",
+   "tags": [
+    "Box"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.2 Sideline Out of Bounds「simple structure … junior teams」（p.230〜231）",
+   "source_figures": [
+    "p.230 図下2点",
+    "p.231 図1"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図で 3 がサイドラインからのスローイン担当、1・2・4・5 のゆるいボックスを確認。4 がボールへ、5→1 ダウンスクリーン、4 はコーナーへ、2 がボールへ、5 がボールへ（本文4段階）。中学生向けに最も適する。座標は概算。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "SLOB-10",
+   "name": "Fran",
+   "category": "SLOB",
+   "tags": [
+    "Box",
+    "Last Possession"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "\"Fran\"（Diagram A・B）",
+   "source_figures": [
+    "FraschillaSidelinePlayA.png",
+    "FraschillaSidelinePlayB.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O3 が左サイドラインのスローイン担当、O5 左ブロック・O4 右ブロック・O2 左エルボー・O1 右エルボーのボックスを確認。O2→O4 ダウン、O5→O2、O1 トップ、O4 のバックカットへロブ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "SLOB-11",
+   "name": "Pistons",
+   "category": "SLOB",
+   "tags": [
+    "Last Possession"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "Sideline Play, \"Pistons\"（diagram 1・2）",
+   "source_figures": [
+    "PistonsOB1.png",
+    "PistonsOB2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "3",
+   "animation_status": "animatable",
+   "verification_note": "図1で O3 が左サイドラインのスローイン担当、O4 左エルボー、O5・O1・O2 がゴール付近を確認。O2 コーナー、O1 トップ、O5 が O4 を回ってロブ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "SLOB-12",
+   "name": "Chicago",
+   "category": "SLOB",
+   "tags": [
+    "Last Possession"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "\"Chicago\"（Diagram A〜E）",
+   "source_figures": [
+    "SidelineSarMobileA.GIF",
+    "SidelineSarMobileB.GIF",
+    "SidelineSarbA.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "2",
+   "animation_status": "animatable",
+   "verification_note": "図で O2 がセンターライン寄りの左サイドラインからのスローイン担当と確認。ただし O3 の守備位置で A/B の動きが分かれる「読み」のプレー。第1・第2オプションは本文どおり分岐として登録。",
+   "phase2_batch": null
+  },
+  {
+   "id": "SLOB-13",
+   "name": "Warrior-2",
+   "category": "SLOB",
+   "tags": [
+    "Last Possession"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "\"Warrior\"（Warrior-2 図）",
+   "source_figures": [
+    "Warrior2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "図で O5 がフロントコートのセンターライン付近サイドラインのスローイン担当、O1・O2・O3 がセンターサークル付近、O4 がローブロックを確認。O3→O2 スクリーン、O4 がアークへ出て受ける（本文）。センターライン付近の座標（y≒140）を使うため作戦盤の表示範囲の確認が必要。",
+   "phase2_batch": null
+  },
+  {
+   "id": "SLOB-14",
+   "name": "Warrior-1",
+   "category": "SLOB",
+   "tags": [
+    "Last Possession",
+    "Backdoor"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "\"Warrior\"（Warrior-1 図）",
+   "source_figures": [
+    "Warrior1.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "5",
+   "animation_status": "animatable",
+   "verification_note": "Warrior-2 と同じ配置。O1 がスクリーンのふりからスリップしてゴールへ（本文）。表示範囲の注意は Warrior-2 と同じ。",
+   "phase2_batch": null
+  },
+  {
+   "id": "SLOB-15",
+   "name": "DePaul",
+   "category": "SLOB",
+   "tags": [
+    "Last Possession"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "\"DePaul\"（Diagram A〜F）",
+   "source_figures": [
+    "LastSecondHalfCourtPlayA.GIF",
+    "LastSecondHalfCourtPlayB.GIF",
+    "LastSecondHalfCourtPlayC.GIF"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "1",
+   "animation_status": "animatable",
+   "verification_note": "図Aで O1 がセンターライン寄り右サイドラインのスローイン担当、O2・O3 が低い位置、O4・O5 がアーク付近を確認。O2/O3 がバックスクリーン→ロブ、その後 O2/O3 がアークへ（本文）。守備がスローイン担当を守らない場合の別 variant（図D〜F）あり。",
+   "phase2_batch": null
+  },
+  {
+   "id": "SPECIAL-01",
+   "name": "ラストポゼッション・ボックス（FIBA例）",
+   "category": "SPECIAL",
+   "tags": [
+    "Last Possession",
+    "Box"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.4 Last Possession Plays「Initial Alignment」（p.235〜236）",
+   "source_figures": [
+    "p.235 図1〜4",
+    "p.236 図1・2"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": true,
+   "inbounder": "2",
+   "animation_status": "animatable",
+   "verification_note": "図で 2 がサイドラインからのスローイン担当、1・4・5・3 のボックスを確認。5 が外へ・1 がコーナーへ → 5 からハンドオフ／3 のスクリーン → 3 が 1・4 のスタッガード → 1 が 4・5 のスタッガード → 5 のボールスクリーン、2 が戻りパス（本文6段階）。人数ルールは SLOB と同じ（コート4人＋スローイン1人）。座標は概算。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "SPECIAL-02",
+   "name": "レイトショットクロック（FIBA）",
+   "category": "SPECIAL",
+   "tags": [
+    "Last Possession"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.3 Late Shot Clock（p.232〜233）",
+   "source_figures": [],
+   "movement_confirmed": false,
+   "five_positions_confirmed": false,
+   "inbounder_confirmed": false,
+   "inbounder": null,
+   "animation_status": "motion_rule_only",
+   "verification_note": "オンボールスクリーン・Flat・ドライブ等の「原則」の列挙のみで、図と5人の動線はない。原則の文章だけ登録可能。",
+   "phase2_batch": null
+  },
+  {
+   "id": "HC-07",
+   "name": "Horns-5",
+   "category": "HALFCOURT",
+   "tags": [
+    "Horns"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "Horns-5（diagram 1・2）",
+   "source_figures": [
+    "Horns5.png",
+    "Horns5-2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図1で O1 トップ、O5/O4 エルボー、O3/O2 コーナーを確認。O1 が O5 のスクリーンで左へドリブル、O4→O5 スクリーン、O5 ゴールへ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "HC-08",
+   "name": "Horns Flare",
+   "category": "HALFCOURT",
+   "tags": [
+    "Horns"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "Horns Flare（diagram 1・2）",
+   "source_figures": [
+    "HornsFlare1.png",
+    "HornsFlare2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で Horns 配置を確認。O1 が O4 のスクリーンで右へ、O5→O4 フレアスクリーン、O4 へスキップパス（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-09",
+   "name": "Suns",
+   "category": "HALFCOURT",
+   "tags": [
+    "Horns"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "\"Suns\"（diagram 1〜3）",
+   "source_figures": [
+    "Suns1.png",
+    "Suns2.png",
+    "Suns3.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で Horns 配置を確認。O1 が O4 のスクリーンで右→O4 は左ウイング→O1 が O5 のスクリーンで戻る→O5 ダイブ・O2 リフト→O2 の3P（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-10",
+   "name": "Horns Elevator",
+   "category": "HALFCOURT",
+   "tags": [
+    "Horns",
+    "Elevator"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "\"Elevator\"（diagram 1・2）",
+   "source_figures": [
+    "hornselevator1.png",
+    "hornselevator2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で Horns 配置を確認。O1 右ドリブル、O3 がエレベータースクリーンを通ってトップへ（本文）。既存 SET-U16-08（FIBA の Elevator Screen）とは出典・形が別。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-11",
+   "name": "Michigan",
+   "category": "HALFCOURT",
+   "tags": [
+    "Horns"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "\"Michigan\"",
+   "source_figures": [
+    "Michigan.gif"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で Horns 配置を確認。O2 がウイングで受ける、O4→O5 スクリーン、O1 バスケットカット→逆コーナー、O3 がポイントへ、O5 がブロックへ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-12",
+   "name": "Iverson Cut",
+   "category": "HALFCOURT",
+   "tags": [
+    "Horns"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "\"Iverson\"",
+   "source_figures": [
+    "iversoncut.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で Horns 配置を確認。O2 が O4・O5 の上を通って O1 から受ける、O3 は逆サイドへ（本文）。その後は選択肢のみ（シュート／1対1 等）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-13",
+   "name": "1-4「24」",
+   "category": "HALFCOURT",
+   "tags": [
+    "1-4 High"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "\"24\"",
+   "source_figures": [
+    "1-424.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で 1-4 配置（O3・O5・O4・O2 が横一列、O1 トップ）を確認。O1 右ウイングへドリブル、O2 がブロックへ入って O4 へバックスクリーン、O4 ゴールへ、O2 トップへ（本文）。初心者向き。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "HC-14",
+   "name": "1-4「41」",
+   "category": "HALFCOURT",
+   "tags": [
+    "1-4 High",
+    "Pick & Roll"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "1-4 Stack, Post-Point Pick 'n Roll \"41\"",
+   "source_figures": [
+    "14postpointpick.gif"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で 1-4 配置を確認。O4 のハイポストスクリーン＆ロール、O2 がコーナーへ（本文）。O3・O5 の矢印は図のみで本文に説明なし（図の動きだけ採用・要確認）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-15",
+   "name": "MSU 14-Circle",
+   "category": "HALFCOURT",
+   "tags": [
+    "1-4 High"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "\"MSU 14-Circle\"（Diagram A・B）",
+   "source_figures": [
+    "MSU14circle.png",
+    "MSU14circleB.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図Aで 1-4 配置を確認。O2 が下を通って左ウイング、O3 がハイポストの上を通る、O1→O5、O4 のスクリーンで O3 がゴールへ（本文）。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "HC-16",
+   "name": "4-Up",
+   "category": "HALFCOURT",
+   "tags": [
+    "1-4 High",
+    "Pick & Roll"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "\"4-Up\"（Diagram 4A〜4C）",
+   "source_figures": [
+    "14High4UPA.PNG",
+    "14High4UPB.PNG",
+    "14High4UPC.PNG"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図4Aで 1-4 配置を確認。O1→O4、O2 コーナー、O5 がウィークサイドウイング、O1 が O4 を回ってハンドオフ、O4 ロール、O3 トップ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-17",
+   "name": "1-4 Elevator",
+   "category": "HALFCOURT",
+   "tags": [
+    "1-4 High",
+    "Elevator"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "\"Elevator\"（diagram 1・2）",
+   "source_figures": [
+    "14elevator1.png",
+    "14elevator2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で 1-4 配置を確認。O3 がシャローカットで右ウイング、O1 左ウイング、O2 がゴール下からエレベーターを通って3P（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-18",
+   "name": "4-Out ウイングエントリー・ボールスクリーン",
+   "category": "HALFCOURT",
+   "tags": [
+    "4-Out-1-In",
+    "Pick & Roll"
+   ],
+   "source_title": "Coach's Clipboard - Quick Hitters for the 4-Out Offense",
+   "source_url": "https://www.coachesclipboard.net/4out-quick-hitters.html",
+   "source_type": "web",
+   "source_section": "Wing Entry, Ball-Screen（diagram 1〜3）",
+   "source_figures": [
+    "4OutHitter1.png",
+    "4OutHitter2.png",
+    "4OutHitter3.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図1で 4アウト1イン配置を確認。O2 がウイングで受ける、O1 はコーナーへ、O4 のボールスクリーン、ピック＆ポップ、O5 ポストアップ（本文）。後半は分岐が多いため図3までを1サイクルとする。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-19",
+   "name": "5-Out Stagger",
+   "category": "HALFCOURT",
+   "tags": [
+    "5-Out",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - 5-Out Quick Hitters",
+   "source_url": "https://www.coachesclipboard.net/5out-quick-hitters.html",
+   "source_type": "web",
+   "source_section": "\"Stagger\"（diagram 1・2）",
+   "source_figures": [
+    "5outplays-1.png",
+    "5outplays-2.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図1で 5アウト配置を確認。ボールを左ウイングの O2 へ回し、O1・O5 のスタッガードで O3 がトップへ3P（本文）。固定の1サイクルが図で確認できる。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-20",
+   "name": "Jet Back",
+   "category": "HALFCOURT",
+   "tags": [
+    "4-Out-1-In",
+    "Pick & Roll"
+   ],
+   "source_title": "Coach's Clipboard - High Pick and Roll Set/Plays",
+   "source_url": "https://www.coachesclipboard.net/PickandRoll.html",
+   "source_type": "web",
+   "source_section": "Counter Play - \"Jet-Back\"（diagram 1〜3）",
+   "source_figures": [
+    "JetBack1.png",
+    "JetBack2.png",
+    "JetBack3.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図1で 4アウト配置を確認。O1→O3、O5→O1 バックスクリーン、O1 は左コーナーへ、O4 が上がる、O5 のボールスクリーン、ヘッジ時 O3→O2→O5 スリップ（本文）。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-21",
+   "name": "Princeton「Ear」",
+   "category": "HALFCOURT",
+   "tags": [
+    "Princeton",
+    "Backdoor"
+   ],
+   "source_title": "Coach's Clipboard - Princeton Offense Plays",
+   "source_url": "https://www.coachesclipboard.net/PrincetonOffensePlays.html",
+   "source_type": "web",
+   "source_section": "Princeton-style play - \"Ear\"（Diagram A〜C）",
+   "source_figures": [
+    "PrincetonEarA.png",
+    "PrincetonEarB.png",
+    "PrincetonEarC.png"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図Aで配置を確認。O1→O4 から O5 のスクリーンでブロックへ→左コーナー、O4→O2、O4 のドリブル・アットで O3 がバックドア（本文）。図B で O4 の「通り抜ける／戻る」の分岐あり。",
+   "phase2_batch": 2
+  },
+  {
+   "id": "HC-22",
+   "name": "3アウト2イン スクリーン・ザ・スクリーナー（FIBA）",
+   "category": "HALFCOURT",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.2.1 Motion Offence - 3 Out, 2 In - Screen the Screener（p.183）",
+   "source_figures": [
+    "p.183 図1・2"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で 5人の配置を確認。「2→4 のスクリーン、5→2 のスクリーン」「4→3、5→4」の2例（本文）。モーションの一場面なので、図の1サイクルだけを教材用に登録。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "HC-23",
+   "name": "P&R＋逆サイドの三角形（FIBA）",
+   "category": "HALFCOURT",
+   "tags": [
+    "Pick & Roll"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.2.5 Motion Offence - 3 Out, 2 In - Pick and Roll with Triangle on Help Side（p.187）",
+   "source_figures": [
+    "p.187 図1・2"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": "",
+   "animation_status": "animatable",
+   "verification_note": "図で 1・4 のピック＆ロール、逆サイドに 5・3・2 の三角形を確認。ヘルプが来たら外の空いた選手へパス（本文）。守備位置も図にある。",
+   "phase2_batch": 1
+  },
+  {
+   "id": "HC-24",
+   "name": "3アウト2イン 1対1アイソレーション（FIBA）",
+   "category": "HALFCOURT",
+   "tags": [
+    "Last Possession"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.2.7 Motion Offence - 3 Out, 2 In - 1v1 Isolation（p.189〜190）",
+   "source_figures": [
+    "p.189 図1〜3"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": true,
+   "inbounder_confirmed": false,
+   "inbounder": null,
+   "animation_status": "motion_rule_only",
+   "verification_note": "図で配置は確認できるが、ヘルプの動きに応じてパス先が変わる「原則」。固定の5人動線にしない。",
+   "phase2_batch": null
+  },
+  {
+   "id": "HC-25",
+   "name": "ピストル（FIBA）",
+   "category": "HALFCOURT",
+   "tags": [
+    "Pistol",
+    "Pick & Roll"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.3.1 On Ball Screens - Pistol（p.195）",
+   "source_figures": [
+    "p.195 図1〜3"
+   ],
+   "movement_confirmed": true,
+   "five_positions_confirmed": false,
+   "inbounder_confirmed": false,
+   "inbounder": null,
+   "animation_status": "needs_review",
+   "verification_note": "1→3 パス、1 がハンドオフを受ける、5 が 3 へスクリーン、の動きは確認。ただし図には 1・3・5 の3人しか描かれておらず、残り2人の位置が不明。",
+   "phase2_batch": null
+  }
+ ]
+}

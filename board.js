@@ -115,6 +115,58 @@
     return states;
   }
 
+  /* ---------- STEPの途中（t = 0〜1）の位置。2Dと3Dで共通 ---------- */
+  function frameAt(d, states, k, t, defMode) {
+    var st = states[k];
+    var step = k > 0 ? d.steps[k - 1] : null;
+    var start = k > 0 ? st.base : st;
+    t = step ? clamp01(t) : 1;
+
+    // タイムライン：移動 → パス
+    var moves = step ? step.moves || [] : [];
+    var passes = step ? step.passes || [] : [];
+    var moveEnd = moves.length && passes.length ? 0.55 : 1;
+    var um = moves.length ? ease(clamp01(t / moveEnd)) : 1;
+    var up = passes.length ? clamp01(moves.length ? (t - moveEnd) / (1 - moveEnd) : t) : 1;
+
+    var pos = {}, paths = {};
+    Object.keys(start.pos).forEach(function (p) { pos[p] = start.pos[p]; });
+    moves.forEach(function (m) {
+      var pts = [start.pos[m.p]].concat(m.via || []).concat([m.to]);
+      paths[m.p] = pts;
+      pos[m.p] = pointAt(pts, um);
+    });
+
+    // ボール
+    var holder = start.holder, flight = null;
+    for (var i = 0; i < passes.length; i++) {
+      var seg = 1 / passes.length, u = clamp01((up - i * seg) / seg);
+      if (u <= 0) break;
+      if (u >= 1) { holder = passes[i].to; continue; }
+      flight = { at: lerp(pos[passes[i].from], pos[passes[i].to], ease(u)), u: u, pass: passes[i] };
+      break;
+    }
+    // 守備：defMode = "off" / "pos"（初期位置のまま）/ "move"（登録された動作だけ動く）
+    var dpos = {}, dmoves = [];
+    if (defMode === "pos" || defMode === "move") {
+      var move = defMode === "move";
+      var src = move ? st.dpos : states[0].dpos;
+      dmoves = move && step ? st.dmoves || [] : [];
+      Object.keys(src || {}).forEach(function (id) { dpos[id] = src[id]; });
+      dmoves.forEach(function (m) { dpos[m.id] = pointAt([m.from].concat(m.via || []).concat([m.to]), um); });
+    }
+    // スクリーンの構え：最後の動きがスクリーンの選手（値は、そのときの味方の位置）
+    var screening = {};
+    (st.chain || []).forEach(function (si) {
+      var from = states[si + 1].base.pos;
+      (d.steps[si].moves || []).forEach(function (m) {
+        if (m.type === "screen" && from[m["for"]]) screening[m.p] = from[m["for"]];
+        else delete screening[m.p];
+      });
+    });
+    return { screening: screening, dpos: dpos, dmoves: dmoves, st: st, step: step, start: start, t: t, um: um, moves: moves, passes: passes, pos: pos, paths: paths, holder: holder, flight: flight };
+  }
+
   /* ---------- コート ---------- */
   function drawCourt(g) {
     el("rect", { x: -22, y: -20, width: 194, height: 162, class: "ct-out" }, g);
@@ -196,35 +248,10 @@
     drawCourt(root);
     if (!d) return;
 
-    var st = this.states[k];
-    var step = k > 0 ? d.steps[k - 1] : null;
-    var start = k > 0 ? st.base : st;
-    t = step ? clamp01(t) : 1;
-
-    // タイムライン：移動 → パス
-    var moves = step ? step.moves || [] : [];
-    var passes = step ? step.passes || [] : [];
-    var moveEnd = moves.length && passes.length ? 0.55 : 1;
-    var um = moves.length ? ease(clamp01(t / moveEnd)) : 1;
-    var up = passes.length ? clamp01(moves.length ? (t - moveEnd) / (1 - moveEnd) : t) : 1;
-
-    var pos = {}, paths = {};
-    Object.keys(start.pos).forEach(function (p) { pos[p] = start.pos[p]; });
-    moves.forEach(function (m) {
-      var pts = [start.pos[m.p]].concat(m.via || []).concat([m.to]);
-      paths[m.p] = pts;
-      pos[m.p] = pointAt(pts, um);
-    });
-
-    // ボール
-    var holder = start.holder, flight = null;
-    for (var i = 0; i < passes.length; i++) {
-      var seg = 1 / passes.length, u = clamp01((up - i * seg) / seg);
-      if (u <= 0) break;
-      if (u >= 1) { holder = passes[i].to; continue; }
-      flight = lerp(pos[passes[i].from], pos[passes[i].to], ease(u));
-      break;
-    }
+    var f = frameAt(d, this.states, k, t, o.defenseMode || "off");
+    var st = f.st, step = f.step, start = f.start, um = f.um, moves = f.moves, passes = f.passes, pos = f.pos, paths = f.paths, holder = f.holder;
+    var flight = f.flight ? f.flight.at : null;
+    t = f.t;
 
     function alphaMove(m) {
       if (o.mode === "me" && o.focus) return m.p === o.focus ? 1 : m["for"] === o.focus ? 0.75 : 0.2;
@@ -288,9 +315,9 @@
       var a = self.X(pos[ps.from]), b = self.X(pos[ps.to]);
       var g = el("g", { opacity: alphaPass(ps.from, ps.to) }, arrows);
       el("path", { d: polyD(trimStart(trimEnd([a, b], R + 0.8), R + 0.8)), class: "ln ln-pass", "marker-end": "url(#mk-pass)" }, g);
-      if (ps.type === "handoff") {
+      if (ps.type === "handoff" || ps.type === "lob") {
         var mid = lerp(a, b, 0.5);
-        el("text", { x: mid[0], y: mid[1] - 7, class: "opt-label" }, g, "ハンドオフ");
+        el("text", { x: mid[0], y: mid[1] - 7, class: "opt-label" }, g, ps.type === "lob" ? "ロブ" : "ハンドオフ");
       }
     });
 
@@ -306,14 +333,20 @@
       }
     });
 
+    // シュート（step.shot = 打つ選手）：動きとパスが終わった後、ゴールへの点線と「シュート」
+    if (step && step.shot && pos[step.shot] && t >= 1) {
+      var sp = self.X(pos[step.shot]), rim = self.X([75, 15.75]);
+      var gs = el("g", { opacity: alphaPass(step.shot, step.shot), class: "shot-mark" }, arrows);
+      el("path", { d: polyD(trimStart([sp, rim], R + 0.8)), class: "ln ln-shot", "marker-end": "url(#mk-option)" }, gs);
+      el("text", { x: sp[0], y: sp[1] + R + 5, class: "opt-label shot-label" }, gs, "シュート");
+    }
+
     // 守備：defenseMode = "off" / "pos"（初期位置のまま）/ "move"（登録された動作だけ動く）
     var dm = o.defenseMode || "off";
     if (dm !== "off" && this.states.defense) {
-      var s0 = this.states[0];
       var moveMode = dm === "move";
-      var dFrom = moveMode ? start : s0, dEnd = moveMode ? st : s0;
       var dg = el("g", { class: "def" }, root);
-      var dmoves = moveMode && step ? st.dmoves || [] : [];
+      var dmoves = f.dmoves;
       var dAlpha = function (id) {
         if (o.dfocus) return id === o.dfocus ? 1 : 0.3;
         return o.mode === "all" ? 1 : 0.55;
@@ -322,15 +355,13 @@
         var pts = [m.from].concat(m.via || []).concat([m.to]).map(self.X, self);
         el("path", { d: polyD(trimEnd(pts, 4.6)), class: "ln ln-def", "marker-end": "url(#mk-def)", opacity: dAlpha(m.id) }, dg);
       });
-      Object.keys(dEnd.dpos).forEach(function (id) {
-        var mv = null;
-        dmoves.forEach(function (m) { if (m.id === id) mv = m; });
-        var dp = mv ? pointAt([mv.from].concat(mv.via || []).concat([mv.to]), um) : (step && moveMode ? dFrom.dpos[id] : dEnd.dpos[id]);
+      Object.keys(f.dpos).forEach(function (id) {
+        var dp = f.dpos[id];
         var q = self.X(dp);
         var focus = o.dfocus === id;
         var gd = el("g", { opacity: dAlpha(id), class: focus ? "def-focus" : "" }, dg);
         if (focus) { // マッチアップ相手への点線
-          var tgt = (moveMode ? st : s0).mu[id];
+          var tgt = (moveMode ? st : self.states[0]).mu[id];
           if (tgt && pos[tgt]) { var tq = self.X(pos[tgt]); el("line", { x1: q[0], y1: q[1], x2: tq[0], y2: tq[1], class: "ln-matchup" }, gd); }
         }
         el("circle", { cx: q[0], cy: q[1], r: 4.3, class: "def-body" }, gd);
@@ -368,5 +399,5 @@
     if (bp) el("circle", { cx: bp[0], cy: bp[1], r: o.mode === "ball" ? 3.3 : 2.6, class: "ball" + (o.mode === "ball" ? " ball-hi" : "") }, root);
   };
 
-  window.TBBoard = { Board: Board, computeStates: computeStates, PIDS: PIDS };
+  window.TBBoard = { Board: Board, computeStates: computeStates, frameAt: frameAt, pointAt: pointAt, PIDS: PIDS };
 })();

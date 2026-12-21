@@ -1,0 +1,3635 @@
+{
+ "meta": {
+  "title": "追加戦術（Phase 2）",
+  "version": "2026-10-01",
+  "note": "原本（basketball_tactics_with_u16_setplays.json）とは別の追加データ。アプリ・build.js が読み込み時に原本・作図と合流させる。座標はすべて元資料の図からの概算（coordinate_verified: false）。守備の動作は未登録（defense_model_status: not_registered）。",
+  "categories": {
+   "SPECIAL": "特殊状況（SPECIAL）"
+  },
+  "candidates": "docs/additional_tactics_candidates.json"
+ },
+ "tactics": [
+  {
+   "id": "BLOB-07",
+   "name": "Stack 1",
+   "category": "BLOB",
+   "formation": "Stack",
+   "theme": "3番目がすき間へ（スタックの分かれ）",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Basketball Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack 1\"",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/OBStack1.GIF"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "The first two players in the stack (O1, O2) split right and left; usually their defenders follow them.",
+    "The 3rd player in the stack (O3) slips into the space vacated by the first two for a lay-up; the 4th player (O4) drops back as the safety outlet.",
+    "If the pass goes to the corner or to the point, O5 slips into the low post for a quick pass back."
+   ],
+   "options": [
+    "O3 lay-up",
+    "Pass to the corner or the point, then quick pass back to O5 in the low post"
+   ],
+   "player_roles": {
+    "1": "スタック1番目。右へ開く",
+    "2": "スタック2番目。左へ開く",
+    "3": "スタック3番目。空いたすき間へ入ってレイアップ（第1オプション）",
+    "4": "スタック4番目。下がってセーフティ",
+    "5": "スローイン担当。パスの後ローポストへ入る"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図で O5 がスローイン担当（ゴール右）、右レーンライン上に O1・O2・O3・O4 の縦並びを確認。動きは本文（Stack 1）と図の矢印による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Stack Baseline Out-of-Bounds Basketball Plays",
+    "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+    "source_page": "Out-of-Bounds Play \"Stack 1\"",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/OBStack1.GIF"
+    ],
+    "verification_note": "図で O5 がスローイン担当（ゴール右）、右レーンライン上に O1・O2・O3・O4 の縦並びを確認。動きは本文（Stack 1）と図の矢印による。",
+    "inbounder": "5",
+    "inbound": [
+     92,
+     -6
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "players": {
+     "1": [
+      101,
+      24
+     ],
+     "2": [
+      101,
+      35
+     ],
+     "3": [
+      101,
+      46
+     ],
+     "4": [
+      101,
+      57
+     ]
+    },
+    "unknown_notes": [
+     "O1・O2 の到達点は図の矢印の先（右ウイング寄り・左ウイング寄り）の概算。",
+     "コーナー／ポイントのどちらに出すかは資料で決まっていないため、ポイント（O4）へ出す場合を例として描いた。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O1が右、O2が左へ分かれる",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         142,
+         30
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "2",
+        "to": [
+         8,
+         30
+        ],
+        "type": "cut"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O3が空いたすき間へ、O4は下がってセーフティ",
+      "moves": [
+       {
+        "p": "3",
+        "to": [
+         62,
+         26
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "4",
+        "to": [
+         78,
+         92
+        ],
+        "type": "move"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O5からO3へパス、O3のレイアップ",
+      "passes": [
+       {
+        "from": "5",
+        "to": "3"
+       }
+      ],
+      "shot": "3"
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "（別の選択）ポイントのO4へ出した場合：O5がローポストへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         58,
+         24
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "5",
+        "to": "4"
+       }
+      ],
+      "options": [
+       {
+        "from": "4",
+        "to": "5",
+        "label": "戻しパス"
+       }
+      ],
+      "conditional": true,
+      "reset_to": 2
+     }
+    ],
+    "source_steps_ja": [
+     "スタックの1番目と2番目（O1・O2）が左右に分かれる。守備はたいていついていく。",
+     "3番目（O3）が空いたすき間に入りレイアップ。4番目（O4）は下がってセーフティ。",
+     "パスがコーナーかポイントに出たら、O5 がローポストに入り戻しパスを受ける。"
+    ],
+    "roles_ja": {
+     "1": "スタック1番目。右へ開く",
+     "2": "スタック2番目。左へ開く",
+     "3": "スタック3番目。空いたすき間へ入ってレイアップ（第1オプション）",
+     "4": "スタック4番目。下がってセーフティ",
+     "5": "スローイン担当。パスの後ローポストへ入る"
+    }
+   },
+   "options_ja": [
+    "O3 のレイアップ",
+    "コーナー／ポイントへ出して、ローポストに入った O5 へ戻しパス"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O5 がローポストへ入る矢印と、コーナー／ポイントへのパスの線が元図で重なって判別しにくい（ポイントへ出す場合を例として描いた）。Phase 3 で O3 の終点を元図どおりゴールの左側へ修正済み。"
+    ]
+   }
+  },
+  {
+   "id": "BLOB-09",
+   "name": "Stack 3",
+   "category": "BLOB",
+   "formation": "Stack",
+   "theme": "トリプルスクリーンでショートコーナー",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Basketball Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack 3\"",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/OBStack3.GIF"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "O1, O2 and O4 set a triple screen as O3 cuts out to the short corner for the shot.",
+    "O5 (inbounder) breaks to the weakside looking for the rebound.",
+    "As soon as O4 sees the shot go up, O4 slides out on top as a safety."
+   ],
+   "options": [
+    "O3 short-corner shot"
+   ],
+   "player_roles": {
+    "1": "スタック1番目。トリプルスクリーンの一人",
+    "2": "スタック2番目。トリプルスクリーンの一人",
+    "3": "スタック3番目。スクリーンの外を回ってショートコーナーでシュート",
+    "4": "スタック4番目。スクリーンの後、トップへ出てセーフティ",
+    "5": "スローイン担当。パスの後ウィークサイドへリバウンド"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図で O5 がスローイン担当（ゴール左）、左レーンライン上に O1・O2・O3・O4 を確認。動きは本文（Stack 3）と図の矢印による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Stack Baseline Out-of-Bounds Basketball Plays",
+    "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+    "source_page": "Out-of-Bounds Play \"Stack 3\"",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/OBStack3.GIF"
+    ],
+    "verification_note": "図で O5 がスローイン担当（ゴール左）、左レーンライン上に O1・O2・O3・O4 を確認。動きは本文（Stack 3）と図の矢印による。",
+    "inbounder": "5",
+    "inbound": [
+     56,
+     -6
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "players": {
+     "1": [
+      49,
+      26
+     ],
+     "2": [
+      49,
+      38
+     ],
+     "3": [
+      49,
+      50
+     ],
+     "4": [
+      49,
+      62
+     ]
+    },
+    "unknown_notes": [
+     "トリプルスクリーンはその場で立つスクリーンとして描いた（位置は図の概算）。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O1・O2・O4のトリプルスクリーン、O3がショートコーナーへ",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         49,
+         26
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "2",
+        "to": [
+         49,
+         38
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "4",
+        "to": [
+         49,
+         62
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "3",
+        "to": [
+         24,
+         16
+        ],
+        "type": "cut",
+        "via": [
+         [
+          36,
+          52
+         ],
+         [
+          30,
+          32
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       0
+      ],
+      "label": "O5からO3へパス、O3のシュート",
+      "passes": [
+       {
+        "from": "5",
+        "to": "3"
+       }
+      ],
+      "shot": "3"
+     },
+     {
+      "src": [
+       1,
+       2
+      ],
+      "label": "O5はウィークサイドへリバウンド、O4はトップへセーフティ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         100,
+         22
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "4",
+        "to": [
+         75,
+         90
+        ],
+        "type": "move"
+       }
+      ]
+     }
+    ],
+    "source_steps_ja": [
+     "O1・O2・O4 がトリプルスクリーンを作り、O3 がショートコーナーへ出てシュート。",
+     "スローイン担当の O5 はウィークサイドへ入ってリバウンド。",
+     "シュートが上がったら O4 はトップへ出てセーフティ。"
+    ],
+    "roles_ja": {
+     "1": "スタック1番目。トリプルスクリーンの一人",
+     "2": "スタック2番目。トリプルスクリーンの一人",
+     "3": "スタック3番目。スクリーンの外を回ってショートコーナーでシュート",
+     "4": "スタック4番目。スクリーンの後、トップへ出てセーフティ",
+     "5": "スローイン担当。パスの後ウィークサイドへリバウンド"
+    }
+   },
+   "options_ja": [
+    "O3 のショートコーナーからのシュート"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O4 がトップへ出る動き（セーフティ）は本文のみで、元図に矢印がない。"
+    ]
+   }
+  },
+  {
+   "id": "BLOB-11",
+   "name": "Stack Rub",
+   "category": "BLOB",
+   "formation": "Stack",
+   "theme": "ラブ（こすり）スクリーンでレイアップ",
+   "tags": [
+    "Stack",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Stack Baseline Out-of-Bounds Basketball Plays",
+   "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Stack Rub\"（Diagram A）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/StackRubA.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "The bottom two players O2 and O3 cut across to ballside (O2 to the corner, O3 to the short corner) and take their defenders with them; either could get open for a shot.",
+    "O5 screens X5 as O4 fakes a cut in and then rubs around O5's screen for the inbounds pass and lay-up.",
+    "If X5 switches and picks up O4, then O5 slips the screen and looks for the inbounds pass and lay-up."
+   ],
+   "options": [
+    "O4 lay-up off the rub screen",
+    "O5 slips the screen (if X5 switches)",
+    "O2 (corner) or O3 (short corner) if open"
+   ],
+   "player_roles": {
+    "1": "スローイン担当。O4（またはO5）へパス",
+    "2": "ボールサイドのコーナーへ（守備を連れていく）",
+    "3": "ボールサイドのショートコーナーへ（守備を連れていく）",
+    "4": "中へ入るふりをしてから O5 のスクリーンを使いゴールへ（第1オプション）",
+    "5": "X5 にスクリーン。スイッチされたらスリップ（第2オプション）"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図Aで O1 がスローイン担当（ゴール左）、右レーンライン上に O3・O2・O5・O4 を確認。動きは本文（Stack Rub）と図の矢印による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Stack Baseline Out-of-Bounds Basketball Plays",
+    "source_url": "https://www.coachesclipboard.net/OBStackPlays.html",
+    "source_page": "Out-of-Bounds Play \"Stack Rub\"（Diagram A）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/StackRubA.png"
+    ],
+    "verification_note": "図Aで O1 がスローイン担当（ゴール左）、右レーンライン上に O3・O2・O5・O4 を確認。動きは本文（Stack Rub）と図の矢印による。",
+    "inbounder": "1",
+    "inbound": [
+     58,
+     -6
+    ],
+    "on_court_players": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "players": {
+     "3": [
+      101,
+      24
+     ],
+     "2": [
+      101,
+      35
+     ],
+     "5": [
+      101,
+      46
+     ],
+     "4": [
+      101,
+      57
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O2はコーナー、O3はショートコーナーへ",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         6,
+         26
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "3",
+        "to": [
+         34,
+         20
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "2",
+        "label": "空いていれば"
+       },
+       {
+        "from": "1",
+        "to": "3",
+        "label": "空いていれば"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O5がスクリーン、O4がフェイクからこすってゴールへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         101,
+         46
+        ],
+        "type": "screen",
+        "for": "4"
+       },
+       {
+        "p": "4",
+        "to": [
+         82,
+         20
+        ],
+        "type": "cut",
+        "via": [
+         [
+          94,
+          54
+         ],
+         [
+          92,
+          42
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O1からO4へパス、O4のレイアップ",
+      "passes": [
+       {
+        "from": "1",
+        "to": "4"
+       }
+      ],
+      "shot": "4"
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "（スイッチされたら）O5がスリップしてゴールへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         70,
+         22
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "1",
+        "to": "5"
+       }
+      ],
+      "shot": "5",
+      "conditional": true,
+      "reset_to": 2
+     }
+    ],
+    "source_steps_ja": [
+     "O2 と O3 がボールサイドへ横切る（O2 はコーナー、O3 はショートコーナー）。守備を連れていき、どちらも空けばシュート。",
+     "O5 が X5 にスクリーン。O4 は中へ入るふりをしてから O5 のスクリーンをこすって回り、パスを受けてレイアップ。",
+     "X5 がスイッチして O4 についたら、O5 がスクリーンからスリップしてパスを受けレイアップ。"
+    ],
+    "roles_ja": {
+     "1": "スローイン担当。O4（またはO5）へパス",
+     "2": "ボールサイドのコーナーへ（守備を連れていく）",
+     "3": "ボールサイドのショートコーナーへ（守備を連れていく）",
+     "4": "中へ入るふりをしてから O5 のスクリーンを使いゴールへ（第1オプション）",
+     "5": "X5 にスクリーン。スイッチされたらスリップ（第2オプション）"
+    }
+   },
+   "options_ja": [
+    "O4 のレイアップ（ラブスクリーン）",
+    "スイッチされたら O5 のスリップ",
+    "空いていれば O2（コーナー）・O3（ショートコーナー）"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O5 のスリップ（スイッチされた場合）は本文のみで、元図に矢印がない。",
+     "O2・O3 の終点は元図より数単位ずれている（方向は一致）。"
+    ]
+   }
+  },
+  {
+   "id": "BLOB-16",
+   "name": "Spread (Flat)",
+   "category": "BLOB",
+   "formation": "4-Low",
+   "theme": "ピック＆シール（ポスト2人）",
+   "tags": [
+    "4-Low"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Basketball Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"Spread\" or \"Flat\"（Diagram A〜C）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/OBspreadA.GIF",
+    "https://cccdn-fe9e.kxcdn.com/images/OBspreadB.GIF",
+    "https://cccdn-fe9e.kxcdn.com/images/OBspreadC.GIF"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "The ball-side post (O4) screens for the opposite post (O5) and seals the defender for inside position.",
+    "O5 cuts around the screen to the middle of the lane for the pass and the shot.",
+    "If X4 switches and picks up O5, O4 should have inside position and gets the pass for the easy lay-in.",
+    "O2 makes a V-cut and cuts back to the corner, looking for the pass and the three-point shot.",
+    "O1 cuts out to the top of the ball-side three-point circle, looking for a pass, and is the defensive safety.",
+    "After the inbounds pass, O3 becomes a rebounder (pass inside) or cuts to the ball-side corner; if the pass went to O1, O3 cuts to the corner for the pass back."
+   ],
+   "options": [
+    "O5 shot in the middle of the lane",
+    "O4 lay-in (if X4 switches)",
+    "O2 corner three",
+    "Pass out to O1, then back to O3 in the corner"
+   ],
+   "player_roles": {
+    "1": "右コーナーからボールサイドのトップ寄りへ。セーフティ",
+    "2": "左コーナー。V カットからコーナーへ戻って3ポイント",
+    "3": "スローイン担当。パス後はリバウンドかボールサイドのコーナーへ",
+    "4": "ボールサイドのポスト。O5 へスクリーンしてシール（スイッチなら自分が受ける）",
+    "5": "逆サイドのポスト。スクリーンを回ってレーン中央でシュート（第1オプション）"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "図Aで O3 がスローイン担当（ゴール右）、O2 左コーナー・O5 左ブロック・O4 右ブロック・O1 右コーナーを確認。動きは本文と図A〜C による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Basketball Plays",
+    "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+    "source_page": "Out-of-bounds Play \"Spread\" or \"Flat\"（Diagram A〜C）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/OBspreadA.GIF",
+     "https://cccdn-fe9e.kxcdn.com/images/OBspreadB.GIF",
+     "https://cccdn-fe9e.kxcdn.com/images/OBspreadC.GIF"
+    ],
+    "verification_note": "図Aで O3 がスローイン担当（ゴール右）、O2 左コーナー・O5 左ブロック・O4 右ブロック・O1 右コーナーを確認。動きは本文と図A〜C による。",
+    "inbounder": "3",
+    "inbound": [
+     92,
+     -6
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "players": {
+     "2": [
+      4,
+      18
+     ],
+     "5": [
+      47,
+      28
+     ],
+     "4": [
+      103,
+      28
+     ],
+     "1": [
+      146,
+      18
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0,
+       3
+      ],
+      "label": "O4がO5へスクリーン、O2はVカット",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         66,
+         28
+        ],
+        "type": "screen",
+        "for": "5"
+       },
+       {
+        "p": "2",
+        "to": [
+         4,
+         18
+        ],
+        "type": "cut",
+        "via": [
+         [
+          22,
+          36
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       1,
+       4
+      ],
+      "label": "O5がレーン中央へ、O1はトップ寄りへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         75,
+         46
+        ],
+        "type": "cut",
+        "via": [
+         [
+          60,
+          40
+         ]
+        ]
+       },
+       {
+        "p": "1",
+        "to": [
+         120,
+         84
+        ],
+        "type": "move"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O3からO5へパス、O5のシュート",
+      "passes": [
+       {
+        "from": "3",
+        "to": "5"
+       }
+      ],
+      "shot": "5"
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "（X4がスイッチしたら）内側のO4へパス",
+      "passes": [
+       {
+        "from": "3",
+        "to": "4"
+       }
+      ],
+      "shot": "4",
+      "conditional": true,
+      "reset_to": 2
+     },
+     {
+      "src": [
+       3
+      ],
+      "label": "（別の選択）コーナーのO2へ",
+      "passes": [
+       {
+        "from": "3",
+        "to": "2"
+       }
+      ],
+      "shot": "2",
+      "conditional": true,
+      "reset_to": 2
+     },
+     {
+      "src": [
+       4,
+       5
+      ],
+      "label": "（別の選択）O1へ出して、O3はコーナーへ",
+      "moves": [
+       {
+        "p": "3",
+        "to": [
+         146,
+         18
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "3",
+        "to": "1"
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "3",
+        "label": "戻しパス"
+       }
+      ],
+      "conditional": true,
+      "reset_to": 2
+     }
+    ],
+    "source_steps_ja": [
+     "ボールサイドのポスト O4 が逆のポスト O5 にスクリーンし、守備をシールして内側を取る。",
+     "O5 はスクリーンを回ってレーンの真ん中へ。パスを受けてシュート。",
+     "X4 がスイッチして O5 についたら、内側を取った O4 がパスを受けてレイアップ。",
+     "O2 は V カットからコーナーへ戻り、パスを受けて3ポイント。",
+     "O1 はボールサイドの3ポイントライン上（トップ寄り）へ出てパスを待つ。セーフティも兼ねる。",
+     "パスの後、O3 は中へのパスならリバウンド、そうでなければボールサイドのコーナーへ。O1 に出たときはコーナーで戻しパスを待つ。"
+    ],
+    "roles_ja": {
+     "1": "右コーナーからボールサイドのトップ寄りへ。セーフティ",
+     "2": "左コーナー。V カットからコーナーへ戻って3ポイント",
+     "3": "スローイン担当。パス後はリバウンドかボールサイドのコーナーへ",
+     "4": "ボールサイドのポスト。O5 へスクリーンしてシール（スイッチなら自分が受ける）",
+     "5": "逆サイドのポスト。スクリーンを回ってレーン中央でシュート（第1オプション）"
+    }
+   },
+   "options_ja": [
+    "O5 のレーン中央でのシュート",
+    "スイッチされたら O4 のレイアップ",
+    "O2 のコーナー3ポイント",
+    "O1 に出して、コーナーの O3 へ戻す"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "図A〜C の配置・O4 のスクリーン位置・O5 のレーン中央へのカット・O1/O2/O3 の移動先・スイッチ時の O4 を照合。"
+   }
+  },
+  {
+   "id": "BLOB-17",
+   "name": "4-Down",
+   "category": "BLOB",
+   "formation": "4-Low",
+   "theme": "内側の2人がコーナーの2人へスクリーン",
+   "tags": [
+    "4-Low",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Basketball Plays",
+   "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+   "source_type": "web",
+   "source_section": "Out-of-bounds Play \"4-Down\"",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/4Down.gif"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "The two inside players (O3, O2) screen for the corner players (O1, O4), who cut to the hoop looking for the pass and shot.",
+    "After screening for O4, O2 goes to the corner and looks for the pass and the 3-point shot.",
+    "O3 always moves out to the point after making the screen, as a defensive safety or for a long outlet pass.",
+    "If the pass is made to O3, O5 slips inbounds to the opposite low post area for a quick pass back from O3."
+   ],
+   "options": [
+    "O1 or O4 cutting to the hoop",
+    "O2 corner three",
+    "Outlet to O3, then quick pass back to O5 in the low post"
+   ],
+   "player_roles": {
+    "1": "左コーナー。O3 のスクリーンでゴールへカット",
+    "2": "右ブロック。O4 へスクリーン後、コーナーで3ポイント",
+    "3": "左ブロック。O1 へスクリーン後、ポイントへ（セーフティ）",
+    "4": "右コーナー。O2 のスクリーンでゴールへカット",
+    "5": "スローイン担当。O3 に出したらローポストへ入る"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図で O5 がスローイン担当（ゴール右）、O1 左コーナー・O3 左ブロック・O2 右ブロック・O4 右コーナーを確認。動きは本文（4-Down）と図の矢印による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - 4-Low Baseline Out-of-Bounds Basketball Plays",
+    "source_url": "https://www.coachesclipboard.net/OB4LowPlays.html",
+    "source_page": "Out-of-bounds Play \"4-Down\"",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/4Down.gif"
+    ],
+    "verification_note": "図で O5 がスローイン担当（ゴール右）、O1 左コーナー・O3 左ブロック・O2 右ブロック・O4 右コーナーを確認。動きは本文（4-Down）と図の矢印による。",
+    "inbounder": "5",
+    "inbound": [
+     92,
+     -6
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "players": {
+     "1": [
+      4,
+      24
+     ],
+     "3": [
+      47,
+      24
+     ],
+     "2": [
+      103,
+      24
+     ],
+     "4": [
+      146,
+      24
+     ]
+    },
+    "unknown_notes": [
+     "O1・O4 のカットの到達点は図の矢印の先（レーンの中）の概算。",
+     "O2 が出るコーナーは、スクリーンをかけた O4 側（右）として描いた（図の矢印による）。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O3がO1へ、O2がO4へスクリーン",
+      "moves": [
+       {
+        "p": "3",
+        "to": [
+         22,
+         26
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "2",
+        "to": [
+         128,
+         26
+        ],
+        "type": "screen",
+        "for": "4"
+       }
+      ]
+     },
+     {
+      "src": [
+       0
+      ],
+      "label": "O1・O4がゴールへカット",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         60,
+         32
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "4",
+        "to": [
+         90,
+         32
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "5",
+        "to": "1",
+        "label": "パス＆シュート"
+       },
+       {
+        "from": "5",
+        "to": "4",
+        "label": "パス＆シュート"
+       }
+      ]
+     },
+     {
+      "src": [
+       1,
+       2
+      ],
+      "label": "O2はコーナーへ、O3はポイントへ",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         146,
+         18
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "3",
+        "to": [
+         75,
+         92
+        ],
+        "type": "move"
+       }
+      ],
+      "options": [
+       {
+        "from": "5",
+        "to": "2",
+        "label": "3ポイント"
+       }
+      ]
+     },
+     {
+      "src": [
+       3
+      ],
+      "label": "（O3に出したら）O5が逆側のローポストへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         50,
+         24
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "5",
+        "to": "3"
+       }
+      ],
+      "options": [
+       {
+        "from": "3",
+        "to": "5",
+        "label": "戻しパス"
+       }
+      ],
+      "conditional": true
+     }
+    ],
+    "source_steps_ja": [
+     "内側の2人（O3・O2）がコーナーの2人（O1・O4）にスクリーン。O1・O4 はゴールへカットしてパスとシュートを狙う。",
+     "O4 にスクリーンした後、O2 はコーナーへ出て3ポイントを狙う。",
+     "O3 はスクリーンの後、必ずポイントへ出る（セーフティ・長い出口のパス）。",
+     "O3 にパスが出たら、O5 はコートに入り逆側のローポストへ。O3 から戻しパスを受ける。"
+    ],
+    "roles_ja": {
+     "1": "左コーナー。O3 のスクリーンでゴールへカット",
+     "2": "右ブロック。O4 へスクリーン後、コーナーで3ポイント",
+     "3": "左ブロック。O1 へスクリーン後、ポイントへ（セーフティ）",
+     "4": "右コーナー。O2 のスクリーンでゴールへカット",
+     "5": "スローイン担当。O3 に出したらローポストへ入る"
+    }
+   },
+   "options_ja": [
+    "ゴールへカットする O1・O4",
+    "O2 のコーナー3ポイント",
+    "O3 へ出して、ローポストの O5 へ戻す"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O2 がコーナーへ出る動きは本文のみで、元図に矢印がない。",
+     "元図の右下にある「1」の印は本文に説明がなく、意味を確認できない。"
+    ]
+   }
+  },
+  {
+   "id": "BLOB-27",
+   "name": "Baylor",
+   "category": "BLOB",
+   "formation": "Stack",
+   "theme": "トリプルスクリーンを回ってジャンプシュート",
+   "tags": [
+    "Stack"
+   ],
+   "source_title": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+   "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+   "source_type": "web",
+   "source_section": "Out-of-Bounds Play \"Baylor\"（Diagram 1・2）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/OBBaylor1.png",
+    "https://cccdn-fe9e.kxcdn.com/images/OBBaylor2.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "The best shooter O2 starts on the ballside; O4, O1 and O5 are lined up across the paint. O2 cuts around the triple-screen for the pass and short jump-shot.",
+    "After O2 cuts, O1 pops out to the top.",
+    "If X5 switches and jumps out to defend O2, O5 seals and steps in for the quick pass for a lay-up."
+   ],
+   "options": [
+    "O2 short jump-shot",
+    "O5 lay-up (if X5 switches)"
+   ],
+   "player_roles": {
+    "1": "ペイントの真ん中でスクリーン。O2 が回った後トップへ",
+    "2": "シューター。トリプルスクリーンを回ってシュート（第1オプション）",
+    "3": "スローイン担当（ゴール左）",
+    "4": "ペイント左でスクリーン",
+    "5": "ペイント右でスクリーン。スイッチされたらシールしてレイアップ（第2オプション）"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図1で O3 がスローイン担当（ゴール左）、O2 左、O4・O1・O5 がペイントに横一列を確認。動きは本文（Baylor）と図1・2 による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Miscellaneous Baseline Out-of-Bounds Plays",
+    "source_url": "https://www.coachesclipboard.net/OBPlaysMore.html",
+    "source_page": "Out-of-Bounds Play \"Baylor\"（Diagram 1・2）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/OBBaylor1.png",
+     "https://cccdn-fe9e.kxcdn.com/images/OBBaylor2.png"
+    ],
+    "verification_note": "図1で O3 がスローイン担当（ゴール左）、O2 左、O4・O1・O5 がペイントに横一列を確認。動きは本文（Baylor）と図1・2 による。",
+    "inbounder": "3",
+    "inbound": [
+     48,
+     -6
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "players": {
+     "2": [
+      30,
+      24
+     ],
+     "4": [
+      55,
+      34
+     ],
+     "1": [
+      75,
+      40
+     ],
+     "5": [
+      96,
+      36
+     ]
+    },
+    "unknown_notes": [
+     "図2で O4 が左へ動く矢印があるが、本文に説明がないため描いていない。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O4・O1・O5のトリプルスクリーン、O2が回る",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         55,
+         34
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "1",
+        "to": [
+         75,
+         40
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "5",
+        "to": [
+         96,
+         36
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "2",
+        "to": [
+         120,
+         26
+        ],
+        "type": "cut",
+        "via": [
+         [
+          42,
+          48
+         ],
+         [
+          75,
+          54
+         ],
+         [
+          108,
+          46
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       0,
+       1
+      ],
+      "label": "O1がトップへ、O3からO2へパス",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         70,
+         88
+        ],
+        "type": "move"
+       }
+      ],
+      "passes": [
+       {
+        "from": "3",
+        "to": "2"
+       }
+      ],
+      "shot": "2"
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "（X5がスイッチしたら）O5がシールして中へ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         80,
+         22
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "3",
+        "to": "5"
+       }
+      ],
+      "shot": "5",
+      "conditional": true,
+      "reset_to": 1
+     }
+    ],
+    "source_steps_ja": [
+     "一番のシューター O2 はボールサイドから。O4・O1・O5 はペイントに横一列。O2 がトリプルスクリーンを回り、パスを受けて短いジャンプシュート。",
+     "O2 が回った後、O1 はトップへ出る。",
+     "X5 がスイッチして O2 に出てきたら、O5 がシールして中へ入り、パスを受けてレイアップ。"
+    ],
+    "roles_ja": {
+     "1": "ペイントの真ん中でスクリーン。O2 が回った後トップへ",
+     "2": "シューター。トリプルスクリーンを回ってシュート（第1オプション）",
+     "3": "スローイン担当（ゴール左）",
+     "4": "ペイント左でスクリーン",
+     "5": "ペイント右でスクリーン。スイッチされたらシールしてレイアップ（第2オプション）"
+    }
+   },
+   "options_ja": [
+    "O2 の短いジャンプシュート",
+    "スイッチされたら O5 のレイアップ"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O1 がトップへ出る方向（元図は左下、アプリは真下）と O5 の横の位置が元図と少しずれている。",
+     "図2 の O4 の矢印は本文に説明がないため描いていない。"
+    ]
+   }
+  },
+  {
+   "id": "SLOB-09",
+   "name": "ジュニア向けサイドスローイン（FIBA例）",
+   "category": "SLOB",
+   "formation": "Box",
+   "theme": "ボールへ向かう・離れるを交互に",
+   "tags": [
+    "Box"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.2 Sideline Out of Bounds（p.230〜231、ジュニア向けの構造）",
+   "source_figures": [
+    "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=231",
+    "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=232"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "Players 1, 2, 4 and 5 start in a loose box alignment. 4 cuts hard toward the ball, while 5 screens down for 1.",
+    "1 cuts off 5's screen and 4 moves to the corner (to give 1 space to cut into). This movement away from the ball will often provide the opportunity to pass to 4.",
+    "If 1 does not receive the pass cutting to the ball, 1 also moves toward the corner, and 4 moves out of the corner.",
+    "2 cuts to the ball, and may move around 5 to create some traffic.",
+    "As 1 moves to the corner and 2 moves toward the wing, 5 cuts toward the ball; if denied, 5 can stop and seal to receive a lob pass."
+   ],
+   "options": [
+    "Pass to the open cutter (4, 1, 2 or 5)",
+    "Lob to 5 if 5 seals"
+   ],
+   "player_roles": {
+    "1": "ボックスの1人。5 のスクリーンを使ってボールへ、受けられなければコーナーへ",
+    "2": "ボックスの1人。ボールへカット（5 の周りを回る）してウイングへ",
+    "3": "スローイン担当（右サイドライン）。空いた選手へパス",
+    "4": "ボールへ強くカットしてからコーナーへ、その後コーナーから出る",
+    "5": "1 へダウンスクリーン。最後にボールへカット（守られたらシールしてロブ）"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "FIBA/WABC Level 3 p.230 の図2点・p.231 の図1点で、3 が右サイドラインのスローイン担当、1・2・4・5 のボックスと各選手の動きを確認。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "FIBA/WABC Coaches Manual Level 3",
+    "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+    "source_page": "2.5.2 Sideline Out of Bounds（p.230〜231、ジュニア向けの構造）",
+    "source_figures": [
+     "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=231",
+     "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=232"
+    ],
+    "verification_note": "FIBA/WABC Level 3 p.230 の図2点・p.231 の図1点で、3 が右サイドラインのスローイン担当、1・2・4・5 のボックスと各選手の動きを確認。",
+    "inbounder": "3",
+    "inbound": [
+     156,
+     100
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "players": {
+     "1": [
+      38,
+      29
+     ],
+     "2": [
+      96,
+      29
+     ],
+     "5": [
+      52,
+      96
+     ],
+     "4": [
+      90,
+      95
+     ]
+    },
+    "unknown_notes": [
+     "FIBA マニュアルの図は小さいため、位置はすべて概算。",
+     "資料はパス先を1つに決めていない（空いた選手へ）。パスは選択肢の線だけで示した。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "4がボールへカット、5が1へダウンスクリーン",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         128,
+         92
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "5",
+        "to": [
+         56,
+         48
+        ],
+        "type": "screen",
+        "for": "1"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "1が5のスクリーンでカット、4はコーナーへ",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         66,
+         106
+        ],
+        "type": "cut",
+        "via": [
+         [
+          58,
+          58
+         ]
+        ]
+       },
+       {
+        "p": "4",
+        "to": [
+         142,
+         12
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "3",
+        "to": "4",
+        "label": "空いたら"
+       },
+       {
+        "from": "3",
+        "to": "1",
+        "label": "空いたら"
+       }
+      ]
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "1もコーナーの方へ、4はコーナーから出る",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         138,
+         26
+        ],
+        "type": "cut",
+        "via": [
+         [
+          112,
+          104
+         ]
+        ]
+       },
+       {
+        "p": "4",
+        "to": [
+         62,
+         14
+        ],
+        "type": "cut"
+       }
+      ]
+     },
+     {
+      "src": [
+       3
+      ],
+      "label": "2がボールへ（5の周りを回る）",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         94,
+         88
+        ],
+        "type": "cut",
+        "via": [
+         [
+          62,
+          38
+         ],
+         [
+          44,
+          56
+         ],
+         [
+          60,
+          76
+         ]
+        ]
+       }
+      ],
+      "options": [
+       {
+        "from": "3",
+        "to": "2",
+        "label": "空いたら"
+       }
+      ]
+     },
+     {
+      "src": [
+       4
+      ],
+      "label": "2はウイングへ、5がボールへ（守られたらシール）",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         140,
+         60
+        ],
+        "type": "cut",
+        "via": [
+         [
+          116,
+          104
+         ]
+        ]
+       },
+       {
+        "p": "5",
+        "to": [
+         86,
+         104
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "3",
+        "to": "5",
+        "label": "パス／ロブ"
+       }
+      ]
+     }
+    ],
+    "source_steps_ja": [
+     "1・2・4・5 はゆるいボックス。4 はボールへ強くカット、5 は 1 にダウンスクリーン。",
+     "1 は 5 のスクリーンを使ってカット。4 はコーナーへ（1 が入るスペースを作る）。ボールから離れる動きで 4 へのパスが空くことも多い。",
+     "1 がパスを受けられなければ 1 もコーナーの方へ。4 はコーナーから出る。",
+     "2 がボールへカット。5 の周りを回って守備の邪魔（トラフィック）を作ってもよい。",
+     "1 がコーナーへ、2 がウイングへ動く間に 5 がボールへ。守られたら止まってシールし、ロブを受ける。"
+    ],
+    "roles_ja": {
+     "1": "ボックスの1人。5 のスクリーンを使ってボールへ、受けられなければコーナーへ",
+     "2": "ボックスの1人。ボールへカット（5 の周りを回る）してウイングへ",
+     "3": "スローイン担当（右サイドライン）。空いた選手へパス",
+     "4": "ボールへ強くカットしてからコーナーへ、その後コーナーから出る",
+     "5": "1 へダウンスクリーン。最後にボールへカット（守られたらシールしてロブ）"
+    }
+   },
+   "options_ja": [
+    "空いたカッター（4・1・2・5）へパス",
+    "5 がシールしたらロブ"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "p.230〜231 の4コマ（4 のボールへのカット→コーナー、5 のダウンスクリーン、1 のカット→コーナー、2 が 5 の周りを回る、5 のボールへのカット）を高解像度で照合。"
+   }
+  },
+  {
+   "id": "SLOB-10",
+   "name": "Fran",
+   "category": "SLOB",
+   "formation": "Box",
+   "theme": "バックカットへのロブ",
+   "tags": [
+    "Box",
+    "Last Possession",
+    "Backdoor"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "\"Fran\"（Diagram A・B）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/FraschillaSidelinePlayA.png",
+    "https://cccdn-fe9e.kxcdn.com/images/FraschillaSidelinePlayB.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "Start in the box set. O2 down-screens for O4.",
+    "O5 screens for O2, and after screening for O4, O2 cuts to the corner. O1 cuts to the top.",
+    "O4 cuts up to the free-throw line off O2's screen, then plants the pivot foot and cuts hard back to the hoop looking for a lob pass from O3.",
+    "After screening for O2, O5 cuts up above the free-throw line, which clears out the paint for O4's back-cut."
+   ],
+   "options": [
+    "Lob to O4 on the back-cut"
+   ],
+   "player_roles": {
+    "1": "右エルボー。トップへ",
+    "2": "左エルボー。O4 へダウンスクリーン、その後 O5 のスクリーンでコーナーへ",
+    "3": "スローイン担当（左サイドライン）。O4 へロブ",
+    "4": "右ブロック。フリースローラインへ上がってからバックカット（第1オプション）",
+    "5": "左ブロック。O2 へスクリーンした後、フリースローラインより上へ出てペイントを空ける"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "図Aで O3 が左サイドラインのスローイン担当、O5 左ブロック・O4 右ブロック・O2 左エルボー・O1 右エルボーのボックスを確認。動きは本文（Fran）と図A・B による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+    "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+    "source_page": "\"Fran\"（Diagram A・B）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/FraschillaSidelinePlayA.png",
+     "https://cccdn-fe9e.kxcdn.com/images/FraschillaSidelinePlayB.png"
+    ],
+    "verification_note": "図Aで O3 が左サイドラインのスローイン担当、O5 左ブロック・O4 右ブロック・O2 左エルボー・O1 右エルボーのボックスを確認。動きは本文（Fran）と図A・B による。",
+    "inbounder": "3",
+    "inbound": [
+     -6,
+     88
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "players": {
+     "5": [
+      48,
+      24
+     ],
+     "4": [
+      102,
+      24
+     ],
+     "2": [
+      50,
+      56
+     ],
+     "1": [
+      100,
+      56
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O2がO4へダウンスクリーン",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         94,
+         36
+        ],
+        "type": "screen",
+        "for": "4"
+       }
+      ]
+     },
+     {
+      "src": [
+       1,
+       2
+      ],
+      "label": "O5がO2へスクリーン、O4はフリースローラインへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         70,
+         30
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "4",
+        "to": [
+         78,
+         56
+        ],
+        "type": "cut"
+       }
+      ]
+     },
+     {
+      "src": [
+       1,
+       3
+      ],
+      "label": "O2はコーナー、O1はトップ、O5はフリースローラインより上へ",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         5,
+         14
+        ],
+        "type": "cut",
+        "via": [
+         [
+          62,
+          24
+         ]
+        ]
+       },
+       {
+        "p": "1",
+        "to": [
+         72,
+         100
+        ],
+        "type": "move"
+       },
+       {
+        "p": "5",
+        "to": [
+         46,
+         62
+        ],
+        "type": "move"
+       }
+      ]
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "O4がバックカット、O3からロブ",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         80,
+         22
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "3",
+        "to": "4",
+        "type": "lob"
+       }
+      ]
+     }
+    ],
+    "source_steps_ja": [
+     "ボックスから。O2 が O4 にダウンスクリーン。",
+     "O5 が O2 にスクリーン。O4 にスクリーンした後の O2 はコーナーへ。O1 はトップへ。",
+     "O4 は O2 のスクリーンでフリースローラインへ上がり、軸足で止まってゴールへ強くバックカット。O3 からのロブを狙う。",
+     "O2 にスクリーンした後、O5 はフリースローラインより上へ出て、O4 のバックカットのためにペイントを空ける。"
+    ],
+    "roles_ja": {
+     "1": "右エルボー。トップへ",
+     "2": "左エルボー。O4 へダウンスクリーン、その後 O5 のスクリーンでコーナーへ",
+     "3": "スローイン担当（左サイドライン）。O4 へロブ",
+     "4": "右ブロック。フリースローラインへ上がってからバックカット（第1オプション）",
+     "5": "左ブロック。O2 へスクリーンした後、フリースローラインより上へ出てペイントを空ける"
+    }
+   },
+   "options_ja": [
+    "バックカットする O4 へのロブ"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "図A・B のボックス配置・O2 のダウンスクリーン・O5 のスクリーン・O2 の左コーナー・O1 のトップ・O4 のフリースローライン→バックカットを照合。Phase 3 で O5 の終点を図B の左エルボー上へ修正。"
+   }
+  },
+  {
+   "id": "SLOB-11",
+   "name": "Pistons",
+   "category": "SLOB",
+   "formation": "Stack",
+   "theme": "スクリーンを続けて最後はロブ",
+   "tags": [
+    "Last Possession",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+   "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+   "source_type": "web",
+   "source_section": "Sideline Play, \"Pistons\"（diagram 1・2）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/PistonsOB1.png",
+    "https://cccdn-fe9e.kxcdn.com/images/PistonsOB2.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "O3 is the inbounder. O4 is a screener at the left elbow. O2 cuts under O1 and O5's screens to the ballside corner.",
+    "O1 cuts around O5 and O4's screens to the top, calling for the ball.",
+    "After O1 cuts, O5 curl-cuts around O4 for the lob pass from O3 and the lay-up or dunk.",
+    "When time is not an issue, O2 and O1 are options also."
+   ],
+   "options": [
+    "Lob to O5 on the curl-cut",
+    "O2 (corner) or O1 (top) when time allows"
+   ],
+   "player_roles": {
+    "1": "スクリーナーの一人。その後 O5・O4 のスクリーンでトップへ",
+    "2": "O1・O5 のスクリーンの下を通ってボールサイドのコーナーへ",
+    "3": "スローイン担当（左サイドライン）。O5 へロブ",
+    "4": "左エルボーのスクリーナー",
+    "5": "O2・O1 へスクリーンした後、O4 を回ってカールカット（第1オプション）"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "図1で O3 が左サイドラインのスローイン担当、O4 左エルボー、O5・O1・O2 がゴール付近を確認。動きは本文（Pistons）と図1・2 による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Half-Court Buzzer-Beaters",
+    "source_url": "https://www.coachesclipboard.net/BuzzerBeatersHalfCourt.html",
+    "source_page": "Sideline Play, \"Pistons\"（diagram 1・2）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/PistonsOB1.png",
+     "https://cccdn-fe9e.kxcdn.com/images/PistonsOB2.png"
+    ],
+    "verification_note": "図1で O3 が左サイドラインのスローイン担当、O4 左エルボー、O5・O1・O2 がゴール付近を確認。動きは本文（Pistons）と図1・2 による。",
+    "inbounder": "3",
+    "inbound": [
+     -6,
+     72
+    ],
+    "on_court_players": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "players": {
+     "4": [
+      50,
+      56
+     ],
+     "5": [
+      54,
+      28
+     ],
+     "1": [
+      76,
+      24
+     ],
+     "2": [
+      100,
+      22
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O2がO1・O5のスクリーンの下を通ってコーナーへ",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         76,
+         24
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "5",
+        "to": [
+         54,
+         28
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "2",
+        "to": [
+         5,
+         16
+        ],
+        "type": "cut",
+        "via": [
+         [
+          76,
+          14
+         ],
+         [
+          54,
+          16
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O1がO5・O4のスクリーンを回ってトップへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         54,
+         28
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "4",
+        "to": [
+         50,
+         56
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "1",
+        "to": [
+         42,
+         98
+        ],
+        "type": "cut",
+        "via": [
+         [
+          66,
+          40
+         ],
+         [
+          40,
+          64
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "O5がO4を回ってカールカット、O3からロブ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         80,
+         22
+        ],
+        "type": "cut",
+        "via": [
+         [
+          40,
+          50
+         ],
+         [
+          48,
+          66
+         ],
+         [
+          66,
+          46
+         ]
+        ]
+       }
+      ],
+      "passes": [
+       {
+        "from": "3",
+        "to": "5",
+        "type": "lob"
+       }
+      ],
+      "shot": "5"
+     },
+     {
+      "src": [
+       3
+      ],
+      "label": "（時間があれば）O2・O1も選択肢",
+      "options": [
+       {
+        "from": "3",
+        "to": "2",
+        "label": "コーナー"
+       },
+       {
+        "from": "3",
+        "to": "1",
+        "label": "トップ"
+       }
+      ],
+      "conditional": true,
+      "reset_to": 2
+     }
+    ],
+    "source_steps_ja": [
+     "O3 がスローイン担当。O4 は左エルボーのスクリーナー。O2 は O1・O5 のスクリーンの下を通ってボールサイドのコーナーへ。",
+     "O1 は O5・O4 のスクリーンを回ってトップへ出て、ボールを呼ぶ。",
+     "O1 が回った後、O5 が O4 を回ってカールカット。O3 からのロブでレイアップ。",
+     "時間に余裕があれば O2・O1 もパスの選択肢。"
+    ],
+    "roles_ja": {
+     "1": "スクリーナーの一人。その後 O5・O4 のスクリーンでトップへ",
+     "2": "O1・O5 のスクリーンの下を通ってボールサイドのコーナーへ",
+     "3": "スローイン担当（左サイドライン）。O5 へロブ",
+     "4": "左エルボーのスクリーナー",
+     "5": "O2・O1 へスクリーンした後、O4 を回ってカールカット（第1オプション）"
+    }
+   },
+   "options_ja": [
+    "カールカットする O5 へのロブ",
+    "時間があれば O2（コーナー）・O1（トップ）"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "図1・2 の配置・O2 のエンドライン沿いのカット・O1 のスタッガード・O5 のカールカットとロブを照合。Phase 3 で O1 の終点を図2 のトップ左寄りへ修正。"
+   }
+  },
+  {
+   "id": "SPECIAL-01",
+   "name": "ラストポゼッション・ボックス（FIBA例）",
+   "category": "SPECIAL",
+   "formation": "Box",
+   "theme": "最後の攻撃：キャッチ＆シュートを重ねる",
+   "tags": [
+    "Last Possession",
+    "Box"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.5.4 Last Possession Plays「Initial Alignment」（p.235〜236）",
+   "source_figures": [
+    "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=236",
+    "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=237"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "Players initially align in a box. 5 cuts hard to the perimeter and 1 cuts hard to the corner; if there is only time to catch and shoot, these two players must be able to shoot from the perimeter.",
+    "If the ball is passed to 5, 2 can sprint past for a hand-off from 5, looking to shoot off the dribble; once they have the ball, 2 can also dribble off a screen from 3. Alternatively, 2 can cut off 5 and a screen from 3 to receive a pass at the wing.",
+    "If the ball is not initially passed to either 5 or 1, 3 cuts to the corner off a staggered screen by 1 and 4. After screening, 4 turns and steps toward the ball. 5 moves to the side.",
+    "1 now comes off a staggered screen by 4 and 5. After screening, 5 moves toward the ball and 4 moves to the opposite low post.",
+    "If the ball is passed to 1, they can come off a ball screen by 5, whilst 3 again cuts the baseline off a screen from 4. 2 steps into play and may receive a return pass for a shot."
+   ],
+   "options": [
+    "Catch-and-shoot by 5 or 1",
+    "Pass to 5, hand-off to 2 (or 2 off 3's screen)",
+    "3 in the corner off the staggered screen",
+    "1 off the staggered screen",
+    "1 off 5's ball screen, 3 on the baseline, return pass to 2"
+   ],
+   "player_roles": {
+    "1": "コーナーへ強くカット。その後 3 のためにスクリーン、4・5 のスタッガードを使い、5 のボールスクリーンで攻める",
+    "2": "スローイン担当（左サイドライン）。最後はコートに入って戻しパスを待つ",
+    "3": "1・4 のスタッガードでコーナーへ。最後は 4 のスクリーンでベースラインを走る",
+    "4": "3・1 のためにスクリーン。その後逆側のローポストへ",
+    "5": "外へ強くカット（キャッチ＆シュート）。その後 1 のためにスクリーン、最後は 1 へボールスクリーン"
+   },
+   "adaptation_note": "座標は FIBA マニュアルの図（小さい図）からの概算（元図で要確認）。人数ルールはサイドスローインと同じ（コート4人＋スローイン担当1人）。",
+   "verification_note": "FIBA/WABC Level 3 p.235 の図4点・p.236 の図2点で、2 がサイドラインのスローイン担当、1・4・5・3 のボックスと各選手の動きを確認。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "inbound_type": "sideline",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "FIBA/WABC Coaches Manual Level 3",
+    "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+    "source_page": "2.5.4 Last Possession Plays「Initial Alignment」（p.235〜236）",
+    "source_figures": [
+     "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=236",
+     "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=237"
+    ],
+    "verification_note": "FIBA/WABC Level 3 p.235 の図4点・p.236 の図2点で、2 がサイドラインのスローイン担当、1・4・5・3 のボックスと各選手の動きを確認。",
+    "inbounder": "2",
+    "inbound": [
+     -6,
+     64
+    ],
+    "on_court_players": [
+     "1",
+     "3",
+     "4",
+     "5"
+    ],
+    "players": {
+     "1": [
+      54,
+      29
+     ],
+     "4": [
+      110,
+      29
+     ],
+     "5": [
+      58,
+      64
+     ],
+     "3": [
+      109,
+      65
+     ]
+    },
+    "unknown_notes": [
+     "FIBA マニュアルの図は小さいため、位置はすべて概算。",
+     "「5 に入った場合」の分岐（ハンドオフ・3 のスクリーン）は選択肢として1STEPで示し、細かい動きは描いていない。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "5は外へ、1はコーナーへカット",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         60,
+         100
+        ],
+        "type": "cut"
+       },
+       {
+        "p": "1",
+        "to": [
+         6,
+         24
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "2",
+        "to": "5",
+        "label": "キャッチ＆シュート"
+       },
+       {
+        "from": "2",
+        "to": "1",
+        "label": "キャッチ＆シュート"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "（5に入ったら）2が走り抜けてハンドオフ",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         64,
+         108
+        ],
+        "type": "cut",
+        "via": [
+         [
+          30,
+          96
+         ]
+        ]
+       }
+      ],
+      "passes": [
+       {
+        "from": "2",
+        "to": "5"
+       }
+      ],
+      "options": [
+       {
+        "from": "5",
+        "to": "2",
+        "label": "ハンドオフ"
+       }
+      ],
+      "conditional": true
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "5にも1にも入らなければ：1・4のスタッガードで3がコーナーへ",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         58,
+         28
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "4",
+        "to": [
+         110,
+         29
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "3",
+        "to": [
+         12,
+         16
+        ],
+        "type": "cut",
+        "via": [
+         [
+          124,
+          40
+         ],
+         [
+          104,
+          14
+         ],
+         [
+          60,
+          14
+         ]
+        ]
+       }
+      ],
+      "options": [
+       {
+        "from": "2",
+        "to": "3",
+        "label": "シュート"
+       }
+      ],
+      "reset_to": 1
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "4はボールの方へ、5は横へ",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         78,
+         42
+        ],
+        "type": "move"
+       },
+       {
+        "p": "5",
+        "to": [
+         104,
+         90
+        ],
+        "type": "move"
+       }
+      ]
+     },
+     {
+      "src": [
+       3
+      ],
+      "label": "1が4・5のスタッガードを使う",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         78,
+         42
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "5",
+        "to": [
+         104,
+         90
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "1",
+        "to": [
+         64,
+         94
+        ],
+        "type": "cut",
+        "via": [
+         [
+          92,
+          30
+         ],
+         [
+          96,
+          62
+         ]
+        ]
+       }
+      ],
+      "options": [
+       {
+        "from": "2",
+        "to": "1",
+        "label": "シュート"
+       }
+      ]
+     },
+     {
+      "src": [
+       3,
+       4
+      ],
+      "label": "1に入れる、5はボールの方へ、4は逆側のローポストへ",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         72,
+         84
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "4",
+        "to": [
+         100,
+         34
+        ],
+        "type": "move"
+       }
+      ],
+      "passes": [
+       {
+        "from": "2",
+        "to": "1"
+       }
+      ]
+     },
+     {
+      "src": [
+       4
+      ],
+      "label": "1が5のボールスクリーンを使う、3がベースラインを走る、2はコートへ",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         100,
+         34
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "1",
+        "to": [
+         106,
+         86
+        ],
+        "type": "dribble"
+       },
+       {
+        "p": "3",
+        "to": [
+         145,
+         40
+        ],
+        "type": "cut",
+        "via": [
+         [
+          40,
+          12
+         ],
+         [
+          96,
+          14
+         ]
+        ]
+       },
+       {
+        "p": "2",
+        "to": [
+         6,
+         60
+        ],
+        "type": "move"
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "3",
+        "label": "パス"
+       },
+       {
+        "from": "1",
+        "to": "2",
+        "label": "戻しパス"
+       }
+      ]
+     }
+    ],
+    "source_steps_ja": [
+     "ボックスから。5 は外へ、1 はコーナーへ強くカット。キャッチ＆シュートしか時間がないときは、この2人が外から打てること。",
+     "5 に入ったら、2 が 5 の横を走り抜けてハンドオフを受け、ドリブルからシュート。3 のスクリーンを使ってドリブルしてもよい。別の形として、2 が 5 と 3 のスクリーンを使ってウイングでパスを受ける。",
+     "5 にも 1 にも入らなければ、3 が 1・4 のスタッガードスクリーンでコーナーへ。スクリーン後、4 はボールの方へ向き直る。5 は横へ。",
+     "次に 1 が 4・5 のスタッガードスクリーンを使う。スクリーン後、5 はボールの方へ、4 は逆側のローポストへ。",
+     "1 に入ったら 5 のボールスクリーンを使い、3 は 4 のスクリーンでもう一度ベースラインを走る。2 はコートに入り、戻しパスでシュートも。"
+    ],
+    "roles_ja": {
+     "1": "コーナーへ強くカット。その後 3 のためにスクリーン、4・5 のスタッガードを使い、5 のボールスクリーンで攻める",
+     "2": "スローイン担当（左サイドライン）。最後はコートに入って戻しパスを待つ",
+     "3": "1・4 のスタッガードでコーナーへ。最後は 4 のスクリーンでベースラインを走る",
+     "4": "3・1 のためにスクリーン。その後逆側のローポストへ",
+     "5": "外へ強くカット（キャッチ＆シュート）。その後 1 のためにスクリーン、最後は 1 へボールスクリーン"
+    }
+   },
+   "options_ja": [
+    "5 か 1 のキャッチ＆シュート",
+    "5 に入れて 2 へハンドオフ（または 3 のスクリーンで 2）",
+    "スタッガードでコーナーへ出る 3",
+    "スタッガードを使う 1",
+    "5 のボールスクリーンを使う 1／ベースラインの 3／2 への戻しパス"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "「5 に入った場合」の分岐（2 のハンドオフ・3 のスクリーンでドリブル・ウイングでのパス）は1 STEP に簡略化しており、図2〜3 の位置を再現していない。",
+     "FIBA マニュアルの図は小さく、終盤の位置は概算。"
+    ]
+   }
+  },
+  {
+   "id": "HC-07",
+   "name": "Horns-5",
+   "category": "HALFCOURT",
+   "formation": "Horns",
+   "theme": "ハイポスト同士のスクリーンで O5 へ",
+   "tags": [
+    "Horns"
+   ],
+   "source_title": "Coach's Clipboard - Horns Set Plays",
+   "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+   "source_type": "web",
+   "source_section": "Horns-5（diagram 1・2）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/Horns5.png",
+    "https://cccdn-fe9e.kxcdn.com/images/Horns5-2.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "O1 dribbles off O5's horns-screen to the left.",
+    "O4 screens for O5 and O5 cuts to the hoop for the pass from O1.",
+    "Optionally, O1 could dribble-drive to the hoop with a kick-out pass option to O3."
+   ],
+   "options": [
+    "O5 cutting to the hoop",
+    "O1 dribble-drive with kick-out to O3"
+   ],
+   "player_roles": {
+    "1": "トップ。O5 のスクリーンで左へドリブルし、O5 へパス",
+    "2": "右コーナーで待つ",
+    "3": "左コーナー。キックアウトを待つ",
+    "4": "右エルボー。O5 へスクリーン",
+    "5": "左エルボー。O1 へスクリーンした後、O4 のスクリーンでゴールへ（第1オプション）"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "図1で O1 トップ、O5 左エルボー・O4 右エルボー、O3 左コーナー・O2 右コーナーの Horns 配置を確認。動きは本文（Horns-5）と図1・2 による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - Horns Set Plays",
+    "source_url": "https://www.coachesclipboard.net/BasketballHornsPlays.html",
+    "source_page": "Horns-5（diagram 1・2）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/Horns5.png",
+     "https://cccdn-fe9e.kxcdn.com/images/Horns5-2.png"
+    ],
+    "verification_note": "図1で O1 トップ、O5 左エルボー・O4 右エルボー、O3 左コーナー・O2 右コーナーの Horns 配置を確認。動きは本文（Horns-5）と図1・2 による。",
+    "inbounder": null,
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ball": "1",
+    "players": {
+     "1": [
+      75,
+      100
+     ],
+     "3": [
+      6,
+      18
+     ],
+     "2": [
+      144,
+      18
+     ],
+     "5": [
+      52,
+      58
+     ],
+     "4": [
+      98,
+      58
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O5のスクリーンでO1が左へドリブル",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         56,
+         66
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "1",
+        "to": [
+         26,
+         70
+        ],
+        "type": "dribble",
+        "via": [
+         [
+          58,
+          84
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O4がO5へスクリーン",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         74,
+         58
+        ],
+        "type": "screen",
+        "for": "5"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O5がゴールへ、O1からパス",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         74,
+         24
+        ],
+        "type": "cut",
+        "via": [
+         [
+          70,
+          70
+         ],
+         [
+          84,
+          62
+         ],
+         [
+          80,
+          40
+         ]
+        ]
+       }
+      ],
+      "passes": [
+       {
+        "from": "1",
+        "to": "5"
+       }
+      ]
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "（別の選択）O1がドライブ、O3へキックアウト",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         58,
+         30
+        ],
+        "type": "dribble"
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "3",
+        "label": "キックアウト"
+       }
+      ],
+      "conditional": true,
+      "reset_to": 1
+     }
+    ],
+    "source_steps_ja": [
+     "O1 が O5 のホーンズスクリーンを使って左へドリブル。",
+     "O4 が O5 にスクリーンし、O5 はゴールへカット。O1 からパス。",
+     "別の選択：O1 がゴールへドリブルで攻め、O3 へのキックアウトも狙える。"
+    ],
+    "roles_ja": {
+     "1": "トップ。O5 のスクリーンで左へドリブルし、O5 へパス",
+     "2": "右コーナーで待つ",
+     "3": "左コーナー。キックアウトを待つ",
+     "4": "右エルボー。O5 へスクリーン",
+     "5": "左エルボー。O1 へスクリーンした後、O4 のスクリーンでゴールへ（第1オプション）"
+    }
+   },
+   "options_ja": [
+    "ゴールへカットする O5",
+    "O1 のドライブ（O3 へのキックアウト）"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "図1・2 の Horns 配置・O1 の左ウイングへのドリブル・O4 のスクリーン位置（フリースローライン中央）・O5 がスクリーンの右を回るカット・O1 のドライブとキックアウトを照合。Phase 3 で O4 のスクリーン位置と O5 の経路を修正。"
+   }
+  },
+  {
+   "id": "HC-13",
+   "name": "1-4「24」",
+   "category": "HALFCOURT",
+   "formation": "1-4 High",
+   "theme": "ウイングのバックスクリーンで O4 がゴールへ",
+   "tags": [
+    "1-4 High",
+    "Screen the Screener"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "\"24\"",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/1-424.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "O1 dribbles to the right wing.",
+    "O2 cuts inside to the block and then back-screens for O4.",
+    "O4 cuts to the hoop for the pass from O1 and a lay-up.",
+    "O2 pops out on top after screening."
+   ],
+   "options": [
+    "O4 lay-up off the back-screen"
+   ],
+   "player_roles": {
+    "1": "トップ。右ウイングへドリブルして O4 へパス",
+    "2": "右ウイング。ブロックへ入ってから O4 へバックスクリーン、その後トップへ",
+    "3": "左ウイングで待つ",
+    "4": "右エルボー。O2 のバックスクリーンでゴールへ（第1オプション）",
+    "5": "左エルボーで待つ"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図で O1 トップ、O3・O5・O4・O2 が横一列の 1-4 配置を確認。動きは本文（24）と図の矢印による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - 1-4 Set Plays",
+    "source_url": "https://www.coachesclipboard.net/14Stack.html",
+    "source_page": "\"24\"",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/1-424.png"
+    ],
+    "verification_note": "図で O1 トップ、O3・O5・O4・O2 が横一列の 1-4 配置を確認。動きは本文（24）と図の矢印による。",
+    "inbounder": null,
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ball": "1",
+    "players": {
+     "1": [
+      78,
+      96
+     ],
+     "3": [
+      14,
+      56
+     ],
+     "5": [
+      52,
+      58
+     ],
+     "4": [
+      98,
+      58
+     ],
+     "2": [
+      136,
+      56
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0,
+       1
+      ],
+      "label": "O1が右ウイングへドリブル、O2はブロックへ",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         128,
+         72
+        ],
+        "type": "dribble"
+       },
+       {
+        "p": "2",
+        "to": [
+         104,
+         24
+        ],
+        "type": "cut"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O2がO4へバックスクリーン",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         100,
+         46
+        ],
+        "type": "screen",
+        "for": "4"
+       }
+      ]
+     },
+     {
+      "src": [
+       2,
+       3
+      ],
+      "label": "O4がゴールへ、O2はトップへ。O1からパス",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         80,
+         20
+        ],
+        "type": "cut",
+        "via": [
+         [
+          90,
+          44
+         ]
+        ]
+       },
+       {
+        "p": "2",
+        "to": [
+         78,
+         92
+        ],
+        "type": "move"
+       }
+      ],
+      "passes": [
+       {
+        "from": "1",
+        "to": "4"
+       }
+      ],
+      "shot": "4"
+     }
+    ],
+    "source_steps_ja": [
+     "O1 が右ウイングへドリブル。",
+     "O2 はブロックへ入り、O4 にバックスクリーン。",
+     "O4 はゴールへカット。O1 からパスを受けてレイアップ。",
+     "スクリーンの後、O2 はトップへ出る。"
+    ],
+    "roles_ja": {
+     "1": "トップ。右ウイングへドリブルして O4 へパス",
+     "2": "右ウイング。ブロックへ入ってから O4 へバックスクリーン、その後トップへ",
+     "3": "左ウイングで待つ",
+     "4": "右エルボー。O2 のバックスクリーンでゴールへ（第1オプション）",
+     "5": "左エルボーで待つ"
+    }
+   },
+   "options_ja": [
+    "バックスクリーンを使った O4 のレイアップ"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O2 がスクリーン後にトップへ出る動きは本文のみで、元図に矢印がない。",
+     "スクリーンの位置が元図より少し右（O4 の真上）。"
+    ]
+   }
+  },
+  {
+   "id": "HC-15",
+   "name": "MSU 14-Circle",
+   "category": "HALFCOURT",
+   "formation": "1-4 High",
+   "theme": "ハイポストの上を回ってゴールへ",
+   "tags": [
+    "1-4 High"
+   ],
+   "source_title": "Coach's Clipboard - 1-4 Set Plays",
+   "source_url": "https://www.coachesclipboard.net/14Stack.html",
+   "source_type": "web",
+   "source_section": "\"MSU 14-Circle\"（Diagram A・B）",
+   "source_figures": [
+    "https://cccdn-fe9e.kxcdn.com/images/MSU14circle.png",
+    "https://cccdn-fe9e.kxcdn.com/images/MSU14circleB.png"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": false,
+   "coordinate_status": "approx_from_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "O2 cuts underneath to the left wing, as O3 cuts high over the high post players.",
+    "O1 passes to O5.",
+    "O3 uses a screen from O4 and cuts to the hoop for the pass from O5 and a lay-up.",
+    "If the defenders switch that screen, O4 could slip the screen and cut to the hoop for the pass from O5."
+   ],
+   "options": [
+    "O3 lay-up",
+    "O4 slip (if switched)"
+   ],
+   "player_roles": {
+    "1": "トップ。O5 へパス",
+    "2": "右ウイングからゴール下を通って左ウイングへ",
+    "3": "左ウイングからハイポストの上を回り、O4 のスクリーンでゴールへ（第1オプション）",
+    "4": "右エルボー。O3 へスクリーン、スイッチならスリップ（第2オプション）",
+    "5": "左エルボー。パスを受けて O3（または O4）へ"
+   },
+   "adaptation_note": "座標は元資料の図からの概算（元図で要確認）。",
+   "verification_note": "図Aで O1 トップ、O3・O5・O4・O2 の 1-4 配置を確認。動きは本文（MSU 14-Circle）と図A・B による。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "approx_source_diagram",
+    "coordinate_status": "approx_from_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "Coach's Clipboard - 1-4 Set Plays",
+    "source_url": "https://www.coachesclipboard.net/14Stack.html",
+    "source_page": "\"MSU 14-Circle\"（Diagram A・B）",
+    "source_figures": [
+     "https://cccdn-fe9e.kxcdn.com/images/MSU14circle.png",
+     "https://cccdn-fe9e.kxcdn.com/images/MSU14circleB.png"
+    ],
+    "verification_note": "図Aで O1 トップ、O3・O5・O4・O2 の 1-4 配置を確認。動きは本文（MSU 14-Circle）と図A・B による。",
+    "inbounder": null,
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ball": "1",
+    "players": {
+     "1": [
+      75,
+      100
+     ],
+     "3": [
+      15,
+      52
+     ],
+     "5": [
+      52,
+      58
+     ],
+     "4": [
+      98,
+      58
+     ],
+     "2": [
+      134,
+      56
+     ]
+    },
+    "steps": [
+     {
+      "src": [
+       0
+      ],
+      "label": "O2はゴール下を通って左へ、O3はハイポストの上を回る",
+      "moves": [
+       {
+        "p": "2",
+        "to": [
+         18,
+         42
+        ],
+        "type": "cut",
+        "via": [
+         [
+          108,
+          22
+         ],
+         [
+          44,
+          22
+         ]
+        ]
+       },
+       {
+        "p": "3",
+        "to": [
+         102,
+         42
+        ],
+        "type": "cut",
+        "via": [
+         [
+          40,
+          84
+         ],
+         [
+          78,
+          84
+         ],
+         [
+          110,
+          70
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "O1からO5へパス",
+      "passes": [
+       {
+        "from": "1",
+        "to": "5"
+       }
+      ]
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "O4のスクリーンでO3がゴールへ、O5からパス",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         98,
+         56
+        ],
+        "type": "screen",
+        "for": "3"
+       },
+       {
+        "p": "3",
+        "to": [
+         82,
+         22
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "5",
+        "to": "3"
+       }
+      ],
+      "shot": "3"
+     },
+     {
+      "src": [
+       3
+      ],
+      "label": "（スイッチされたら）O4がスリップ",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         78,
+         24
+        ],
+        "type": "cut"
+       }
+      ],
+      "passes": [
+       {
+        "from": "5",
+        "to": "4"
+       }
+      ],
+      "conditional": true,
+      "reset_to": 2
+     }
+    ],
+    "source_steps_ja": [
+     "O2 はゴール下を通って左ウイングへ。O3 はハイポストの2人の上（外側）を回る。",
+     "O1 が O5 へパス。",
+     "O3 は O4 のスクリーンを使ってゴールへカット。O5 からパスを受けてレイアップ。",
+     "スイッチされたら、O4 がスクリーンからスリップしてゴールへ。O5 からパス。"
+    ],
+    "roles_ja": {
+     "1": "トップ。O5 へパス",
+     "2": "右ウイングからゴール下を通って左ウイングへ",
+     "3": "左ウイングからハイポストの上を回り、O4 のスクリーンでゴールへ（第1オプション）",
+     "4": "右エルボー。O3 へスクリーン、スイッチならスリップ（第2オプション）",
+     "5": "左エルボー。パスを受けて O3（または O4）へ"
+    }
+   },
+   "options_ja": [
+    "O3 のレイアップ",
+    "スイッチされたら O4 のスリップ"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "not_verified",
+    "unverified": [
+     "O4 のスリップ（スイッチされた場合）は本文のみで、元図に矢印がない（資料にも「動画には映っていない」とある）。"
+    ]
+   }
+  },
+  {
+   "id": "HC-22",
+   "name": "3アウト2イン スクリーン・ザ・スクリーナー（FIBA）",
+   "category": "HALFCOURT",
+   "formation": "3-Out-2-In",
+   "theme": "スクリーンした人がすぐスクリーンを受ける",
+   "tags": [
+    "Screen the Screener"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.2.1 Motion Offence - 3 Out, 2 In - Screen the Screener（p.183 図1）",
+   "source_figures": [
+    "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=185"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "A player that sets the screen is immediately screened by another team mate, providing the player with the ball with two consecutive options to pass.",
+    "Here 2 screens for 4, and 5 sets a screen for 2."
+   ],
+   "options": [
+    "Pass to 4 after 2's screen",
+    "Pass to 2 after 5's screen"
+   ],
+   "player_roles": {
+    "1": "ボールを持って左ウイングへドリブル。4・2 へのパスを狙う",
+    "2": "4 へスクリーンした後、5 のスクリーンを受けてカット",
+    "3": "右ウイングで待つ",
+    "4": "ローポスト。2 のスクリーンを使ってボール側へ",
+    "5": "2 へスクリーン（スクリーン・ザ・スクリーナー）"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "FIBA/WABC Level 3 p.183 の図1で、5人の配置（1 トップ・2 左ウイング・5 左エルボー付近・4 右ローポスト・3 右ウイング）と「2→4、5→2」のスクリーンを確認。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "FIBA/WABC Coaches Manual Level 3",
+    "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+    "source_page": "2.2.1 Motion Offence - 3 Out, 2 In - Screen the Screener（p.183 図1）",
+    "source_figures": [
+     "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=185"
+    ],
+    "verification_note": "FIBA/WABC Level 3 p.183 の図1で、5人の配置（1 トップ・2 左ウイング・5 左エルボー付近・4 右ローポスト・3 右ウイング）と「2→4、5→2」のスクリーンを確認。",
+    "inbounder": null,
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ball": "1",
+    "players": {
+     "1": [
+      50,
+      106
+     ],
+     "2": [
+      8,
+      56
+     ],
+     "5": [
+      51,
+      62
+     ],
+     "4": [
+      106,
+      22
+     ],
+     "3": [
+      144,
+      48
+     ]
+    },
+    "unknown_notes": [
+     "モーションオフェンスの一場面（図1）を教材用の1サイクルとして登録。図2（4→3、5→4）は同じ考え方の別の例で、描いていない。",
+     "FIBA マニュアルの図は小さいため、位置はすべて概算。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0,
+       1
+      ],
+      "label": "2が4へスクリーンに行く、1は左ウイングへドリブル",
+      "moves": [
+       {
+        "p": "1",
+        "to": [
+         10,
+         64
+        ],
+        "type": "dribble",
+        "via": [
+         [
+          34,
+          90
+         ]
+        ]
+       },
+       {
+        "p": "2",
+        "to": [
+         92,
+         24
+        ],
+        "type": "screen",
+        "for": "4"
+       }
+      ]
+     },
+     {
+      "src": [
+       1
+      ],
+      "label": "4が2のスクリーンでボール側へ",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         54,
+         24
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "4",
+        "label": "1回目のパス"
+       }
+      ]
+     },
+     {
+      "src": [
+       0,
+       1
+      ],
+      "label": "5が2へスクリーン、2がカット",
+      "moves": [
+       {
+        "p": "5",
+        "to": [
+         82,
+         34
+        ],
+        "type": "screen",
+        "for": "2"
+       },
+       {
+        "p": "2",
+        "to": [
+         66,
+         72
+        ],
+        "type": "cut",
+        "via": [
+         [
+          80,
+          48
+         ]
+        ]
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "2",
+        "label": "2回目のパス"
+       }
+      ]
+     }
+    ],
+    "source_steps_ja": [
+     "スクリーンをかけた選手が、すぐ別の味方からスクリーンを受ける。ボールを持つ選手はパスの選択肢が2回続く。",
+     "図1：2 が 4 にスクリーンし、次に 5 が 2 にスクリーンする。"
+    ],
+    "roles_ja": {
+     "1": "ボールを持って左ウイングへドリブル。4・2 へのパスを狙う",
+     "2": "4 へスクリーンした後、5 のスクリーンを受けてカット",
+     "3": "右ウイングで待つ",
+     "4": "ローポスト。2 のスクリーンを使ってボール側へ",
+     "5": "2 へスクリーン（スクリーン・ザ・スクリーナー）"
+    }
+   },
+   "options_ja": [
+    "2 のスクリーンを使う 4 へのパス",
+    "5 のスクリーンを使う 2 へのパス"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "p.183 図1 の5人配置・1 のドリブル・2→4 のスクリーン・4 のカット・5→2 のスクリーン・2 のカットを高解像度で照合。"
+   }
+  },
+  {
+   "id": "HC-23",
+   "name": "P&R＋逆サイドの三角形（FIBA）",
+   "category": "HALFCOURT",
+   "formation": "3-Out-2-In",
+   "theme": "ピック＆ロールと逆サイドの三角形",
+   "tags": [
+    "Pick & Roll"
+   ],
+   "source_title": "FIBA/WABC Coaches Manual Level 3",
+   "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+   "source_type": "pdf",
+   "source_section": "2.2.5 Motion Offence - 3 Out, 2 In - Pick and Roll with Triangle on Help Side（p.187 図1・2）",
+   "source_figures": [
+    "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=189"
+   ],
+   "verified": true,
+   "movement_verified": true,
+   "coordinate_verified": true,
+   "coordinate_status": "checked_against_source_diagram",
+   "animation_status": "animatable",
+   "defense_model_status": "not_registered",
+   "steps": [
+    "The team may play a pick and roll with three players at the help side in a triangle formation (low post, wing and guard).",
+    "This still gives plenty of space for the pick and roll, with the dribbler attempting to get to the elbow, and the screener looking to move to the basket.",
+    "When a help defender rotates to stop the penetration, the ball may be passed to the open player on the perimeter."
+   ],
+   "options": [
+    "Roll to the basket (screener)",
+    "Pass to the open perimeter player when help rotates"
+   ],
+   "player_roles": {
+    "1": "左ウイングでボールを持ち、4 のスクリーンでエルボーへドリブル",
+    "2": "三角形のガード（トップ右）",
+    "3": "三角形のウイング。ヘルプが来たらパスを受ける",
+    "4": "1 へボールスクリーンをかけ、ゴールへロール",
+    "5": "三角形のローポスト（右）"
+   },
+   "adaptation_note": "座標は元資料の図を見て FIBA のコートに換算した位置（測定値ではない）。Phase 3 で元図と STEP ごとに照合済み。",
+   "verification_note": "FIBA/WABC Level 3 p.187 の図1・2で、1・4 のピック＆ロールと逆サイドの 5・3・2 の三角形、ヘルプ時の 1→3 のパスを確認。",
+   "candidate_ref": "docs/additional_tactics_candidates.json",
+   "source_specific_defense": {
+    "described_in_source": "p.187 図2：ドライブを止めるために x3 がヘルプに回り、空いた 3 へパスが出る。",
+    "registered_as_animation": false,
+    "note": "資料に描かれた守備の一場面の記録のみ。一般的なマンツーマン守備としては扱わない。守備の動作は教師確認の後工程で登録する。"
+   },
+   "diagram": {
+    "layout_status": "source_diagram",
+    "coordinate_status": "checked_against_source_diagram",
+    "status": "ok",
+    "verified": true,
+    "source": "FIBA/WABC Coaches Manual Level 3",
+    "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf",
+    "source_page": "2.2.5 Motion Offence - 3 Out, 2 In - Pick and Roll with Triangle on Help Side（p.187 図1・2）",
+    "source_figures": [
+     "https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-manual-level-3-eng.pdf#page=189"
+    ],
+    "verification_note": "FIBA/WABC Level 3 p.187 の図1・2で、1・4 のピック＆ロールと逆サイドの 5・3・2 の三角形、ヘルプ時の 1→3 のパスを確認。",
+    "inbounder": null,
+    "on_court_players": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ball": "1",
+    "players": {
+     "1": [
+      10,
+      58
+     ],
+     "4": [
+      26,
+      64
+     ],
+     "5": [
+      98,
+      28
+     ],
+     "3": [
+      140,
+      52
+     ],
+     "2": [
+      106,
+      96
+     ]
+    },
+    "unknown_notes": [
+     "FIBA マニュアルの図は小さいため、位置はすべて概算。",
+     "図には守備（x1〜x5、x3 のヘルプ）も描かれているが、Phase 2 では守備の動きを登録していない（source_specific_defense に文章で記録）。"
+    ],
+    "steps": [
+     {
+      "src": [
+       0,
+       1
+      ],
+      "label": "4が1へボールスクリーン、1はエルボーへドリブル、4はゴールへ",
+      "moves": [
+       {
+        "p": "4",
+        "to": [
+         26,
+         64
+        ],
+        "type": "screen",
+        "for": "1"
+       },
+       {
+        "p": "1",
+        "to": [
+         62,
+         54
+        ],
+        "type": "dribble",
+        "via": [
+         [
+          36,
+          72
+         ]
+        ]
+       },
+       {
+        "p": "4",
+        "to": [
+         48,
+         24
+        ],
+        "type": "cut"
+       }
+      ],
+      "options": [
+       {
+        "from": "1",
+        "to": "4",
+        "label": "ロール"
+       }
+      ]
+     },
+     {
+      "src": [
+       2
+      ],
+      "label": "（ヘルプが来たら）外の空いた3へパス",
+      "passes": [
+       {
+        "from": "1",
+        "to": "3"
+       }
+      ],
+      "conditional": true
+     }
+    ],
+    "source_steps_ja": [
+     "逆サイドに3人（ローポスト・ウイング・ガード）の三角形を作ってピック＆ロール。",
+     "スペースが十分にあり、ドリブルする人はエルボーを目指し、スクリーナーはゴールへ向かう。",
+     "ヘルプの守備がドライブを止めに来たら、外の空いた選手へパス。"
+    ],
+    "roles_ja": {
+     "1": "左ウイングでボールを持ち、4 のスクリーンでエルボーへドリブル",
+     "2": "三角形のガード（トップ右）",
+     "3": "三角形のウイング。ヘルプが来たらパスを受ける",
+     "4": "1 へボールスクリーンをかけ、ゴールへロール",
+     "5": "三角形のローポスト（右）"
+    }
+   },
+   "options_ja": [
+    "ゴールへ向かうスクリーナー（ロール）",
+    "ヘルプが来たら外の空いた選手へ"
+   ],
+   "coordinate_audit": {
+    "date": "2026-10-01",
+    "result": "verified",
+    "checks": {
+     "source_reviewed": true,
+     "start_positions": true,
+     "screen_positions": true,
+     "cut_directions": true,
+     "step_relations": true,
+     "no_contradiction": true
+    },
+    "note": "p.187 図1・2 の配置（4 は x1 の横）・1 のエルボーへのドリブル・4 のロール・逆サイドの三角形・1→3 のパスを照合。"
+   }
+  }
+ ]
+}

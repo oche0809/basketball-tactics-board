@@ -20,7 +20,11 @@
     return Array.isArray(p) && p.length === 2 && p.every(function (v) { return typeof v === "number" && isFinite(v); });
   }
   function insideCourt(p) { return p[0] >= 0 && p[0] <= 150 && p[1] >= 0 && p[1] <= 140; }
-  function isThrowIn(cat) { return cat === "BLOB" || cat === "SLOB"; }
+  // SPECIAL（特殊状況）は、スローイン担当がいる戦術だけスローインと同じ人数ルール（コート4人＋スローイン担当1人）
+  function isThrowIn(cat, d) {
+    if (cat === "SPECIAL") return !!(d && d.inbounder !== null && d.inbounder !== undefined && d.inbounder !== "");
+    return cat === "BLOB" || cat === "SLOB";
+  }
   function r1(v) { return Math.round(v * 10) / 10; }
 
   function offenseIds(d) {
@@ -321,7 +325,12 @@
     var badIds = oc.concat(ib !== null ? [ib] : []).filter(function (p) { return PIDS.indexOf(p) < 0; });
     if (badIds.length) E.push("選手IDは O1〜O5 だけです（" + badIds.map(function (p) { return "O" + p; }).join("、") + " は使えません）。");
 
-    if (isThrowIn(cat)) {
+    if (cat === "SPECIAL") {
+      var it = t && t.inbound_type;
+      if (["sideline", "baseline", "none"].indexOf(it) < 0) E.push("SPECIAL の戦術には inbound_type（sideline / baseline / none）が必要です。");
+      else if ((it === "none") !== (ib === null)) E.push(it === "none" ? "inbound_type が none なのにスローイン担当が設定されています。" : "inbound_type が " + it + " なのにスローイン担当が設定されていません。");
+    }
+    if (isThrowIn(cat, d)) {
       if (oc.length !== 4) E.push(cat + "ではコート上の選手は4人です。現在" + oc.length + "人登録されています。");
       if (ib === null) E.push("スローイン担当が設定されていません。");
       else {
@@ -432,7 +441,7 @@
       W.push("人数・位置の問題を直すと、STEPの中身もチェックされます。");
     } else {
       var known = function (p) { return offense.indexOf(String(p)) >= 0; };
-      var holders = [isThrowIn(cat) ? ib : d.ball];
+      var holders = [isThrowIn(cat, d) ? ib : d.ball];
       if (!known(holders[0])) E.push("最初にボールを持つ選手（ball）が設定されていません。");
       (d.steps || []).forEach(function (s, i) {
         var sw = "STEP " + (i + 1) + "：";
@@ -467,7 +476,87 @@
     return { ok: !E.length, errors: E, warnings: W, defense: def };
   }
 
+  // ---- 追加戦術（data/additional_tactics.json）----
+  // 原本・作図レイヤーのファイルは変えずに、読み込んだ後のデータにだけ追加する。
+  var ANIM_STATUS = ["animatable", "motion_rule_only", "needs_review"];
+  // 座標を「確認済み」にするための6項目（元資料・初期配置・スクリーン位置・カット方向・STEP間の位置関係・矛盾なし）
+  var COORD_CHECKS = ["source_reviewed", "start_positions", "screen_positions", "cut_directions", "step_relations", "no_contradiction"];
+  function validateAdditional(a, existingIds) {
+    var E = [], id = a && a.id;
+    var w = "[" + (id || "id なし") + "] ";
+    if (!a || !id) return [w + "id がありません。"];
+    if ((existingIds || []).indexOf(id) >= 0) E.push(w + "id が既存の戦術と重複しています。");
+    ["name", "category", "source_title", "source_url", "source_type"].forEach(function (k) { if (!a[k]) E.push(w + k + " がありません。"); });
+    if (a.source_url && !/^https:\/\//.test(a.source_url)) E.push(w + "source_url は https:// で始めてください。");
+    ["movement_verified", "coordinate_verified"].forEach(function (k) { if (typeof a[k] !== "boolean") E.push(w + k + " は true / false です。"); });
+    if (ANIM_STATUS.indexOf(a.animation_status) < 0) E.push(w + "animation_status は " + ANIM_STATUS.join(" / ") + " のどれかです。");
+    if (a.coordinate_status === "approx_from_source_diagram" && a.coordinate_verified !== false) E.push(w + "座標が概算（approx_from_source_diagram）なら coordinate_verified は false です。");
+    // coordinate_verified: true は、元図との照合記録（6項目すべて確認）があるときだけ
+    var au = a.coordinate_audit;
+    if (a.coordinate_verified === true) {
+      if (a.coordinate_status !== "checked_against_source_diagram") E.push(w + "coordinate_verified が true なら coordinate_status は checked_against_source_diagram です。");
+      if (!au || au.result !== "verified" || !au.date) E.push(w + "coordinate_verified が true なのに照合記録（coordinate_audit・result: verified・date）がありません。");
+      else COORD_CHECKS.forEach(function (c) { if (!au.checks || au.checks[c] !== true) E.push(w + "照合記録の「" + c + "」が確認されていません。"); });
+      if (a.diagram && a.diagram.layout_status !== "source_diagram") E.push(w + "座標を照合済みなら diagram.layout_status は source_diagram です。");
+    } else if (a.coordinate_verified === false) {
+      if (au && au.result === "verified") E.push(w + "照合記録が verified なのに coordinate_verified が false です。");
+      if (au && au.result === "not_verified" && !(au.unverified || []).length) E.push(w + "座標を確認できなかった理由（coordinate_audit.unverified）がありません。");
+      if (a.diagram && a.diagram.layout_status === "source_diagram") E.push(w + "座標が未確認なのに diagram.layout_status が source_diagram（確認済み）になっています。");
+    }
+    if (a.movement_verified === true && !(a.steps || []).length) E.push(w + "movement_verified が true なのに steps（資料の動き）が空です。");
+    if (a.verified !== a.movement_verified) E.push(w + "verified と movement_verified が一致していません。");
+    var dg = a.diagram;
+    if (a.animation_status === "animatable") {
+      if (a.movement_verified !== true) E.push(w + "animatable には movement_verified: true が必要です。");
+      if (!dg || !dg.players || !Object.keys(dg.players).length) E.push(w + "animatable なのに初期配置（diagram.players）がありません。");
+      else if (!(dg.steps || []).length) E.push(w + "animatable なのに作図の STEP がありません。");
+    } else if (dg && (dg.steps || []).length) {
+      E.push(w + a.animation_status + " の戦術に固定の5人 STEP（diagram.steps）を登録しないでください。");
+    }
+    if (a.defense_model_status !== "not_registered" && !(dg && dg.defense)) E.push(w + "守備が未登録なら defense_model_status は not_registered です。");
+    if (dg && dg.defense) E.push(w + "Phase 2 の追加戦術には守備の動作を登録しません（source_specific_defense に記録）。");
+    return E;
+  }
+  // 戻り値：{ source, diagrams, errors, added }（元のオブジェクトは変更しない）
+  function mergeAdditional(source, diagrams, add) {
+    var tactics = (add && add.tactics) || [];
+    var res = { source: source, diagrams: diagrams, errors: [], added: [] };
+    if (!tactics.length) return res;
+    var ids = (source.tactics || []).map(function (t) { return t.id; });
+    var cats = {}, dgs = {}, oja = {};
+    Object.keys((source.meta && source.meta.categories) || {}).forEach(function (k) { cats[k] = source.meta.categories[k]; });
+    Object.keys((add.meta && add.meta.categories) || {}).forEach(function (k) { if (!cats[k]) cats[k] = add.meta.categories[k]; });
+    Object.keys(diagrams.diagrams || {}).forEach(function (k) { dgs[k] = diagrams.diagrams[k]; });
+    Object.keys(diagrams.options_ja || {}).forEach(function (k) { oja[k] = diagrams.options_ja[k]; });
+    var list = (source.tactics || []).slice();
+    tactics.forEach(function (a) {
+      var er = validateAdditional(a, ids);
+      if (!cats[a && a.category]) er.push("[" + (a && a.id) + "] category「" + (a && a.category) + "」がありません。");
+      if (er.length) { res.errors = res.errors.concat(er); return; }
+      ids.push(a.id);
+      var t = {};
+      Object.keys(a).forEach(function (k) { if (k !== "diagram" && k !== "options_ja") t[k] = a[k]; });
+      t.additional = true;
+      list.push(t);
+      if (a.diagram && a.animation_status === "animatable") dgs[a.id] = a.diagram;
+      if (a.options_ja) oja[a.id] = a.options_ja;
+      res.added.push(a.id);
+    });
+    var meta = {};
+    Object.keys(source.meta || {}).forEach(function (k) { meta[k] = source.meta[k]; });
+    meta.categories = cats;
+    var src2 = {};
+    Object.keys(source).forEach(function (k) { src2[k] = source[k]; });
+    src2.meta = meta; src2.tactics = list;
+    var dg2 = {};
+    Object.keys(diagrams).forEach(function (k) { dg2[k] = diagrams[k]; });
+    dg2.diagrams = dgs; dg2.options_ja = oja;
+    res.source = src2; res.diagrams = dg2;
+    return res;
+  }
+
   return {
+    validateAdditional: validateAdditional, mergeAdditional: mergeAdditional, ANIM_STATUS: ANIM_STATUS, COORD_CHECKS: COORD_CHECKS,
     validate: validate, defenseOf: defenseOf, defaultDefense: defaultDefense, offenseIds: offenseIds, isThrowIn: isThrowIn, PIDS: PIDS,
     guardPos: guardPos, normO: normO, insideCourt: insideCourt, DEF_ACTIONS: DEF_ACTIONS, SCREEN_METHODS: SCREEN_METHODS,
     normAction: normAction, libIndex: libIndex, validateQuiz: validateQuiz, validateOptions: validateOptions,

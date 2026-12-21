@@ -8,7 +8,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { validate, libIndex, validateQuiz, validateOptions, offenseIds, validateTeamTactic, modelDefense, modelIndex } = require("./validate.js");
+const { validate, libIndex, validateQuiz, validateOptions, offenseIds, validateTeamTactic, modelDefense, modelIndex, mergeAdditional } = require("./validate.js");
 
 const DIR = path.join(__dirname, "data");
 const FILES = {
@@ -18,7 +18,8 @@ const FILES = {
   library: "defense_pattern_library.json",
   teamTactics: "team/team_tactics.json",
   models: "tactical_defense_models.json",
-  defMap: "defense_step_map.json"
+  defMap: "defense_step_map.json",
+  additional: "additional_tactics.json"
 };
 
 const fatal = [];    // ファイルが壊れている等、アプリが起動できない問題
@@ -34,8 +35,16 @@ function load(name) {
   }
 }
 
-const source = load(FILES.source);
-const diagrams = load(FILES.diagrams);
+const sourceFile = load(FILES.source);
+const diagramsFile = load(FILES.diagrams);
+// 追加戦術：原本・作図のファイルは変えず、チェック用のデータにだけ合流させる
+const additional = load(FILES.additional) || { tactics: [] };
+let source = sourceFile, diagrams = diagramsFile;
+if (sourceFile && diagramsFile) {
+  const mg = mergeAdditional(sourceFile, diagramsFile, additional);
+  mg.errors.forEach((e) => fatal.push("追加戦術 " + e));
+  source = mg.source; diagrams = mg.diagrams;
+}
 const team = load(FILES.team) || { variants: [] };
 const library = load(FILES.library) || { patterns: [] };
 const LIB = libIndex(library);
@@ -146,20 +155,20 @@ if (fatal.length) {
 const bundle =
   "/* 自動生成ファイル（node build.js）。直接編集しないでください。 */\n" +
   "window.TB_BUNDLE = " +
-  JSON.stringify({ built: new Date().toISOString(), source, diagrams, team, library, teamTactics, models, defMap }) +
+  JSON.stringify({ built: new Date().toISOString(), source: sourceFile, diagrams: diagramsFile, team, library, teamTactics, models, defMap, additional }) +
   ";\n";
 fs.writeFileSync(path.join(DIR, "bundle.js"), bundle);
 const okCount = Object.keys(diagrams.diagrams).length - needsFix.filter(([id]) => diagrams.diagrams[id]).length;
-console.log(`✔ 原本 ${source.tactics.length} 件 / アニメーション可 ${okCount} 件 / 守備ライブラリ ${library.patterns.length} 件 / 教材守備モデル ${(models.tactics || []).length} 件（守備STEPあり ${modelMoving} 件・原則のみ ${modelMotion} 件） / チーム戦術 ${Object.keys(teamTactics.tactics || {}).length} 件 / チーム版 ${team.variants.length} 件 → data/bundle.js を更新しました`);
+console.log(`✔ 原本 ${sourceFile.tactics.length} 件 ＋ 追加戦術 ${(additional.tactics || []).length} 件 / アニメーション可 ${okCount} 件 / 守備ライブラリ ${library.patterns.length} 件 / 教材守備モデル ${(models.tactics || []).length} 件（守備STEPあり ${modelMoving} 件・原則のみ ${modelMotion} 件） / チーム戦術 ${Object.keys(teamTactics.tactics || {}).length} 件 / チーム版 ${team.variants.length} 件 → data/bundle.js を更新しました`);
 
 // ---------- GitHub Pages 用の公開フォルダ（node build.js --dist） ----------
 // ブラウザで使うファイルだけを dist/ にコピーする（開発用の build.js・tests・docs・_old_v1・run.sh は含めない）
 if (process.argv.includes("--dist")) {
   const ROOT = __dirname;
   const OUT = path.join(ROOT, "dist");
-  const PUBLIC_FILES = ["index.html", "style.css", "app.js", "board.js", "validate.js", "manifest.json"];
+  const PUBLIC_FILES = ["index.html", "style.css", "app.js", "board.js", "validate.js", "manifest.json", "board3d.js", "vendor/three.min.js", "vendor/three.LICENSE.txt"];
   const PUBLIC_DIRS = ["icons", "data"];
-  const ALLOWED_EXT = [".html", ".css", ".js", ".json", ".png", ".svg", ".webmanifest"];
+  const ALLOWED_EXT = [".html", ".css", ".js", ".json", ".png", ".svg", ".webmanifest", ".txt"];
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   let count = 0;
@@ -178,7 +187,7 @@ if (process.argv.includes("--dist")) {
   // 公開物の最低限の確認：index.html がルートにあり、アプリが読むファイルがそろっている
   const must = PUBLIC_FILES.concat(["data/bundle.js", "data/basketball_tactics_with_u16_setplays.json", "data/diagrams.json",
     "data/team_variants.json", "data/defense_pattern_library.json", "data/team/team_tactics.json", "data/tactical_defense_models.json",
-    "data/defense_step_map.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"]);
+    "data/defense_step_map.json", "data/additional_tactics.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"]);
   const missing = must.filter((f) => !fs.existsSync(path.join(OUT, f)));
   if (missing.length) { console.log("✖ dist/ に必要なファイルがありません：" + missing.join(", ")); process.exit(1); }
   console.log(`✔ dist/ を作成しました（${count} ファイル）。GitHub Pages ではこのフォルダを公開します。`);

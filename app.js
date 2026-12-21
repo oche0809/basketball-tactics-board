@@ -12,11 +12,13 @@
     library: "data/defense_pattern_library.json",
     teamTactics: "data/team/team_tactics.json",
     models: "data/tactical_defense_models.json",
-    defMap: "data/defense_step_map.json"
+    defMap: "data/defense_step_map.json",
+    additional: "data/additional_tactics.json"
   };
   var LS_KEY = "tb.teamVariants.v1";
   var PIDS = TBBoard.PIDS;
-  var CAT_ORDER = ["BLOB", "SLOB", "HALFCOURT", "SET_U16_PLUS"];
+  var lastView = "2d"; // 直前に選んだ表示（2D / 3D）
+  var CAT_ORDER = ["BLOB", "SLOB", "HALFCOURT", "SPECIAL", "SET_U16_PLUS"];
   var POSITION_NAMES = ["PG", "SG", "SF", "PF", "C", "G", "F"];
 
   var D = null; // { source, diagrams, team, from }
@@ -255,7 +257,8 @@
           '<div class="card-id">' + esc(t.id) + '</div>' +
           '<div class="card-name">' + esc(t.name) + '</div>' +
           '<div class="card-sub">' + esc(t.formation) + ' ・ ' + esc(t.theme) + '</div>' +
-          '<div class="badges">' + statusBadges(t, dg, to) + teamBadge(t.id) + '</div></a>';
+          ((t.tags || []).length ? '<div class="card-tags">' + t.tags.map(function (g) { return "#" + esc(g); }).join(" ") + '</div>' : '') +
+          '<div class="badges">' + statusBadges(t, dg, to) + (t.additional ? '<span class="badge added">追加戦術</span>' : '') + teamBadge(t.id) + '</div></a>';
         variants.filter(function (x) { return x.v.base_id === t.id; }).forEach(function (x) {
           html += '<a class="card card-team" href="#/v/' + encodeURIComponent(x.v.id) + '">' +
             '<div class="card-id">チーム版 ・ ' + esc(t.id) + '</div>' +
@@ -326,8 +329,14 @@
     h += '<dt>出典</dt><dd>' + esc(t.source_title) + '<br>' + link(t.source_url) + '</dd>';
     h += '<dt>確認状態</dt><dd>' + (t.verified ? "verified = true（資料で確認済み）" : "verified = false（資料確認中）") + (t.source_status ? "<br>" + esc(t.source_status) : "") + '</dd>';
     if (t.adaptation_note) h += '<dt>原本の注記</dt><dd>' + esc(t.adaptation_note) + '</dd>';
+    if (t.additional) {
+      h += '<dt>追加戦術の確認状態</dt><dd>動き：' + (t.movement_verified ? "資料で確認済み" : "未確認") + ' ／ 座標：' + (t.coordinate_verified ? "確認済み" : "元図からの概算（未測定）") +
+        ' ／ アニメーション：' + esc(t.animation_status) + ' ／ 守備：' + (t.defense_model_status === "not_registered" ? "未登録（想定ディフェンスの位置のみ）" : esc(t.defense_model_status)) +
+        (t.source_section ? '<br><b>確認した箇所：</b>' + esc(t.source_section) : '') + '</dd>';
+      if (t.source_specific_defense) h += '<dt>資料に書かれた守備（記録のみ）</dt><dd>' + esc(t.source_specific_defense.described_in_source) + '<br>' + esc(t.source_specific_defense.note) + '</dd>';
+    }
     if (dg) {
-      h += '<dt>作図について</dt><dd>' + (dg.layout_status === "source_diagram" ? "元資料の図の位置を、FIBAのコートに合わせて換算して作図。" : (dg.layout_status === "example" ? "原則を示す一例として作図。" : "原本に座標がないため、位置は模式図（仮配置）。") + '元資料の図で確認してください。');
+      h += '<dt>作図について</dt><dd>' + (dg.layout_status === "source_diagram" ? "元資料の図の位置を、FIBAのコートに合わせて換算して作図。" : (dg.layout_status === "approx_source_diagram" ? "元資料の図からの概算配置（座標は測定していません）。" : (dg.layout_status === "example" ? "原則を示す一例として作図。" : "原本に座標がないため、位置は模式図（仮配置）。")) + '元資料の図で確認してください。');
       if (dg.verification_note) h += '<br><b>確認メモ：</b>' + esc(dg.verification_note);
       if ((dg.source_figures || []).length) h += '<br><b>確認した図：</b>' + dg.source_figures.map(function (u) { return link(u, u.split("/").pop()); }).join("、");
       if ((dg.unknown_notes || []).length) h += '<ul>' + dg.unknown_notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + '</ul>';
@@ -426,7 +435,8 @@
       '<span>正式名（資料）：' + esc(t.name) + '</span>' + (x.v && x.v.name && x.v.name !== t.name ? '<span>チーム用の戦術名：' + esc(x.v.name) + '</span>' : '') + '</div>' +
       '<div class="d-sub">' + esc(t.formation) + ' ・ ' + esc(t.theme) + '</div>' +
       '<div class="badges">' + statusBadges(t, x.diagram, x.textOnly) +
-      (x.diagram ? (x.diagram.layout_status === "source_diagram" ? '<span class="badge ok">配置は元資料の図で確認済み</span>' : '<span class="badge layout">配置は模式図・元図で要確認</span>') : '') +
+      (x.diagram ? (x.diagram.layout_status === "source_diagram" ? '<span class="badge ok">配置は元資料の図で確認済み</span>' : (x.diagram.layout_status === "approx_source_diagram" ? '<span class="badge approx">元図からの概算配置・要確認</span>' : '<span class="badge layout">配置は模式図・元図で要確認</span>')) : '') +
+      (t.additional ? '<span class="badge added">追加戦術</span>' : '') +
       (t.category === "SET_U16_PLUS" ? '<span class="badge u16">JBA指針ではU16以降の内容</span>' : '') + '</div></details></div>';
   }
 
@@ -484,7 +494,14 @@
     app.innerHTML = '<div class="detail">' + headBlock(x) +
       '<div class="d-main">' +
       '<section class="board-wrap">' +
+      '<div class="seg seg-view" role="group" aria-label="表示の種類"><button type="button" data-view="2d" class="on">2D 作戦盤</button><button type="button" data-view="3d">3D コート</button></div>' +
       '<svg id="board" class="board" aria-label="作戦盤"></svg>' +
+      '<div id="board3d" class="board board3d" aria-label="3Dコート" hidden></div>' +
+      '<div class="povs" id="povBar" role="group" aria-label="視点" hidden><span class="povs-k">視点</span><button type="button" data-pov="">上から</button>' +
+      selectable.slice().sort().map(function (p) { return '<button type="button" data-pov="O' + p + '">' + (p === ibId ? "I" : "O" + p) + '</button>'; }).join("") +
+      (def ? def.players.map(function (q) { return q.id; }).sort().map(function (id) { return '<button type="button" class="pov-d" data-pov="' + esc(id) + '">' + esc(id) + '</button>'; }).join("") : '') +
+      '</div>' +
+      '<p class="muted small" id="view3dHint" hidden></p>' +
       '<div class="controls">' +
       '<button class="btn" id="cReset" type="button" title="最初に戻す">⏮ リセット</button>' +
       '<button class="btn" id="cPrev" type="button">◀ 戻る</button>' +
@@ -533,7 +550,7 @@
     board.setData(d);
     board.setOptions({ positions: x.positions });
     var N = board.stepCount();
-    var S = { k: 0, t: 1, playing: false, raf: 0, timer: 0, speed: 1, mode: "all", focus: null, mirror: false, defMode: "off", dfocus: null, learn: "normal", answered: {}, feedback: null };
+    var S = { k: 0, t: 1, playing: false, raf: 0, timer: 0, speed: 1, mode: "all", focus: null, mirror: false, defMode: "off", dfocus: null, pov: null, learn: "normal", answered: {}, feedback: null };
     var plan = x.plan;
     function optById(id) { for (var i = 0; i < plan.options.length; i++) if (plan.options[i].id === id) return plan.options[i]; return null; }
     function optLabel(id) { var o = optById(id); return o ? o.label || id : id; }
@@ -596,7 +613,62 @@
       $all("[data-goto]", box).forEach(function (b) { b.addEventListener("click", function () { goStep(+b.getAttribute("data-goto")); }); });
     }
 
-    function draw() { board.draw(S.k, S.t); }
+    var view3d = null; // 3Dは使うときだけ作る
+    function draw() {
+      board.draw(S.k, S.t);
+      if (view3d) view3d.draw(board, S.k, S.t);
+    }
+    function setView(v) {
+      lastView = v;
+      view3d = v === "3d" ? TBBoard3D.open($("#board3d")) : null;
+      var on = !!view3d;
+      $("#board").toggleAttribute("hidden", on);
+      $("#board3d").hidden = !on;
+      $("#view3dHint").hidden = !on;
+      $("#povBar").hidden = !on;
+      if (v === "3d" && !on) alert("この端末では3D表示が使えません。2Dの作戦盤を使ってください。");
+      $all("button[data-view]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-view") === (on ? "3d" : "2d")); });
+      refresh();
+    }
+    function refreshPov() {
+      $all("button[data-pov]").forEach(function (b) {
+        var v = b.getAttribute("data-pov");
+        b.classList.toggle("on", v === (S.pov || ""));
+        b.hidden = v.charAt(0) === "D" && S.defMode === "off"; // 守備は表示しているときだけ
+      });
+      $("#view3dHint").textContent = S.pov
+        ? "指でなぞると見回せます。同じ番号をもう一度押すと正面（ボールの方）に戻ります。"
+        : "指でなぞると回転、2本指（マウスはホイール）で拡大・縮小できます。守備の視点は「ディフェンス」を表示すると選べます。";
+    }
+    $all("button[data-pov]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-pov") || null;
+        S.pov = v;
+        if (view3d) view3d.faceFront();
+        // 目線の選手は、右の「見かた」でも自分として選ぶ（役割や説明が出る）
+        if (v) choosePov(v); else refresh();
+      });
+    });
+    // 目線の人と、右の「あなたは」が必ず同じになるようにする
+    function choosePov(v) {
+      S.pov = v;
+      if (v.charAt(0) === "O") { S.mode = "me"; S.focus = v.slice(1); S.dfocus = null; }
+      else { S.mode = "all"; S.focus = null; S.dfocus = v; }
+      refresh();
+    }
+    // 目線で見ている間に右の選手を押したら、目線もその人に移す（この処理は元のボタン操作の後に動く）
+    setTimeout(function () {
+      $all("button[data-p], button[data-d]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (!view3d || !S.pov) return;
+          var p = b.getAttribute("data-p");
+          if (view3d) view3d.faceFront();
+          choosePov(p ? "O" + p : b.getAttribute("data-d"));
+        });
+      });
+    }, 0);
+    $all("button[data-view]").forEach(function (b) { b.addEventListener("click", function () { setView(b.getAttribute("data-view")); }); });
+    if (lastView === "3d") setTimeout(function () { setView("3d"); }, 0);
 
     function renderStepCard() {
       var s = S.k ? d.steps[S.k - 1] : null;
@@ -700,9 +772,12 @@
       $all("button[data-d]").forEach(function (b) { b.classList.toggle("on", S.dfocus === b.getAttribute("data-d")); });
     }
     function refresh() {
-      board.setOptions({ mode: S.mode, focus: S.focus, mirror: S.mirror, defenseMode: S.defMode, dfocus: S.defMode === "off" ? null : S.dfocus });
+      board.setOptions({ mode: S.mode, focus: S.focus, mirror: S.mirror, defenseMode: S.defMode, dfocus: S.defMode === "off" ? null : S.dfocus, speed: S.speed });
+      if (S.defMode === "off" && S.pov && S.pov.charAt(0) === "D") S.pov = null;
+      // 判断練習では、次の動きの矢印を出さない（答えが見えてしまうため）
+      board.setOptions({ pov: S.pov, noPreview: S.learn === "practice" });
       if (def) $("#defNote").hidden = S.defMode === "off";
-      draw(); renderStepCard(); renderMe(); renderD(); renderPractice(); refreshButtons();
+      draw(); renderStepCard(); renderMe(); renderD(); renderPractice(); refreshButtons(); refreshPov();
     }
 
     // 守備の動作を短い日本語に（登録された動作だけ）
@@ -783,7 +858,8 @@
       S.k++; S.t = 0; refresh();
       animate(function () {
         if (S.learn === "practice" && decisionAt(S.k) && !S.answered[S.k]) { S.playing = false; refresh(); return; } // 判断の問題で止まる
-        S.timer = setTimeout(playLoop, 650 / S.speed);
+        var wait = view3d && d.steps[S.k - 1].shot ? view3d.shotTime(board) + 300 : 650 / S.speed;
+        S.timer = setTimeout(playLoop, wait);
       });
     }
 
@@ -796,7 +872,7 @@
       if (S.k >= N) { S.k = 0; S.t = 1; }
       S.playing = true; refresh(); playLoop();
     });
-    $("#cSpeed").addEventListener("change", function (e) { S.speed = parseFloat(e.target.value) || 1; });
+    $("#cSpeed").addEventListener("change", function (e) { S.speed = parseFloat(e.target.value) || 1; board.setOptions({ speed: S.speed }); });
     $all("button[data-dm]").forEach(function (b) {
       b.addEventListener("click", function () {
         var m = b.getAttribute("data-dm"), msg = $("#defMsg");
@@ -855,6 +931,7 @@
     $all("button[data-mode]").forEach(function (b) {
       b.addEventListener("click", function () {
         S.mode = b.getAttribute("data-mode");
+        if (S.mode !== "me" && S.pov && S.pov.charAt(0) === "O") S.pov = null; // 目線と「あなたは」をそろえる
         if (S.mode === "me" && !S.focus) S.focus = selectable[0];
         refresh();
       });
@@ -897,7 +974,7 @@
     var baseDiagram = D.diagrams.diagrams[base.id] || null;
     var curDiagram = v.diagram || baseDiagram;
     var n = curDiagram ? curDiagram.steps.length : 0;
-    var throwIn = TBValidate.isThrowIn(base.category);
+    var throwIn = TBValidate.isThrowIn(base.category, baseDiagram);
     var emptyDiagram = throwIn
       ? { inbounder: "1", inbound: [100, -7], on_court_players: ["2", "3", "4", "5"], players: { "2": null, "3": null, "4": null, "5": null }, source_steps_ja: [], steps: [] }
       : { inbounder: null, on_court_players: ["1", "2", "3", "4", "5"], players: { "1": null, "2": null, "3": null, "4": null, "5": null }, ball: "1", source_steps_ja: [], steps: [] };
@@ -1503,17 +1580,22 @@
       fetchJson(FILES.library).catch(function () { return { patterns: [] }; }),
       fetchJson(FILES.teamTactics).catch(function () { return { tactics: {} }; }),
       fetchJson(FILES.models).catch(function () { return { tactics: [] }; }),
-      fetchJson(FILES.defMap).catch(function () { return { tactics: {} }; })
+      fetchJson(FILES.defMap).catch(function () { return { tactics: {} }; }),
+      fetchJson(FILES.additional).catch(function () { return { tactics: [] }; })
     ]).then(function (r2) {
-      return { source: res[0], diagrams: res[1], team: r2[0], library: r2[1], teamTactics: r2[2], models: r2[3], defMap: r2[4], from: "JSONファイル" };
+      return { source: res[0], diagrams: res[1], team: r2[0], library: r2[1], teamTactics: r2[2], models: r2[3], defMap: r2[4], additional: r2[5], from: "JSONファイル" };
     });
   }).catch(function (err) {
     // index.html をダブルクリックで開いた場合（file://）は bundle.js を使う
     var b = window.TB_BUNDLE;
     if (!b) throw err;
-    return { source: b.source, diagrams: b.diagrams, team: b.team || { variants: [] }, library: b.library || { patterns: [] }, teamTactics: b.teamTactics || { tactics: {} }, models: b.models || { tactics: [] }, defMap: b.defMap || { tactics: {} }, from: "data/bundle.js（" + (b.built || "").slice(0, 16).replace("T", " ") + " 作成）" };
+    return { source: b.source, diagrams: b.diagrams, team: b.team || { variants: [] }, library: b.library || { patterns: [] }, teamTactics: b.teamTactics || { tactics: {} }, models: b.models || { tactics: [] }, defMap: b.defMap || { tactics: {} }, additional: b.additional || { tactics: [] }, from: "data/bundle.js（" + (b.built || "").slice(0, 16).replace("T", " ") + " 作成）" };
   }).then(function (data) {
     D = data;
+    // 追加戦術（data/additional_tactics.json）を原本・作図と合流させる（ファイルは変えない）
+    var mg = TBValidate.mergeAdditional(D.source, D.diagrams, D.additional);
+    D.source = mg.source; D.diagrams = mg.diagrams;
+    if (mg.errors.length && window.console) console.warn("追加戦術のデータエラー：" + mg.errors.join(" / "));
     D.lib = TBValidate.libIndex(D.library);
     D.model = TBValidate.modelIndex(D.models);
     try { checkAll(); } catch (e) { /* チェック自体の失敗で起動を止めない */ }

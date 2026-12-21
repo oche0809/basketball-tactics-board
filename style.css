@@ -77,6 +77,9 @@ main { max-width: 1180px; margin: 0 auto; padding: 16px; }
 .badge.anim { background: var(--accent-soft); color: var(--accent); }
 .badge.text, .badge.none { background: #eef0f4; color: var(--muted); }
 .badge.layout { background: #fff; color: var(--muted); border-color: var(--line); }
+.badge.approx { background: #fff7e6; color: #8a5a00; border-color: #f0c36d; }
+.badge.added { background: #eef4ff; color: #2d4f9c; border-color: #b9ccf2; }
+.card-tags { font-size: .72rem; color: var(--muted); margin-top: 2px; }
 .badge.u16 { background: #eef0f4; color: #344054; }
 
 .teacher-tools { margin-top: 32px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -225,6 +228,8 @@ textarea.code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size
 .ln-screenbar { stroke: var(--c-screen); stroke-width: 2; stroke-linecap: round; }
 .ln-pass { stroke: var(--c-pass); stroke-width: .9; stroke-dasharray: 2.4 1.6; }
 .ln-option { stroke: var(--c-option); stroke-width: .9; stroke-dasharray: 1.2 1.6; }
+.ln-shot { stroke: #c0392b; stroke-width: 1; stroke-dasharray: .8 1.4; }
+.shot-label { fill: #c0392b; }
 .ln-unc { stroke: var(--c-unc); stroke-width: .9; stroke-dasharray: 1.6 1.4; }
 .ln-trail { stroke: #1f2430; stroke-width: .6; opacity: .14; }
 .ln-label { font-size: 3.4px; text-anchor: middle; fill: var(--c-pass); }
@@ -413,3 +418,28 @@ button, .btn, a.card, .dot, summary, label.chk, select { touch-action: manipulat
 /* 選択肢の文字が長くても画面からはみ出さない */
 .edit-form select, .act-row select, .dec-row select { max-width: 100%; }
 .edit-form .f select { width: 100%; }
+
+/* ---------- 2D／3D の切り替え ---------- */
+.seg.seg-view { margin-bottom: 8px; grid-template-columns: 1fr 1fr; }
+.board[hidden] { display: none; }
+.board3d { position: relative; overflow: hidden; border-radius: 10px; background: #1f2a44; touch-action: none; }
+.board3d canvas { display: block; position: absolute; top: 0; left: 0; }
+
+/* 3Dの視点ボタン（1列。入りきらないときは横にスクロール） */
+.povs { display: flex; gap: 6px; align-items: center; overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+.povs[hidden], .povs button[hidden] { display: none; }
+.povs-k { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.povs button { font: inherit; font-weight: 700; flex: 1 0 auto; min-width: 46px; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
+.povs button.pov-d { color: #b91c1c; }
+.povs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.view3d-label { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 8px; background: rgba(15, 23, 42, .75); color: #fff; font-size: .85rem; pointer-events: none; }
+.view3d-label[hidden] { display: none; }
+@media (pointer: coarse) and (min-width: 861px) and (max-height: 1024px) and (orientation: landscape) {
+  .board-wrap .board3d { max-height: calc(100vh - 280px); max-height: calc(100dvh - 280px); }
+  /* 3Dの画面を大きくするため、切り替えと視点のボタンを低くし、説明の文は隠す */
+  .seg.seg-view { margin-bottom: 4px; }
+  .seg.seg-view button { min-height: 40px; }
+  .povs { margin-top: 4px; }
+  .povs button { min-height: 40px; }
+  #view3dHint { display: none; }
+}
