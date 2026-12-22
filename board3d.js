@@ -239,6 +239,16 @@
   var ARMS_SHOOT = { x: -2.7, z: 0.05, e: -0.35, turn: Math.PI / 2 };  // シュート
   var ARMS_SCREEN = { x: -0.4, z: -0.24, e: -0.6 }; // スクリーン（体の前で組む）
   var ARMS_GUARD = { x: -0.35, z: 0.95, e: -0.5 };  // 守備の構え
+  // 守備の腕の形（defense3d.js の名前 → 角度）。swing は走るときの振り（基本の動きにまかせる）
+  var DEF_ARMS = {
+    swing: null,
+    guard: ARMS_GUARD,
+    up: { x: -1.6, z: 0.45, e: -0.8 },     // 両手を肩の上に上げる
+    high: { x: -2.9, z: 0.15, e: -0.1 },   // 片手をまっすぐ高く
+    lane: { x: -1.5, z: 0.9, e: -0.12 },   // パスコースへ腕を伸ばす
+    spread: { x: -0.7, z: 1.1, e: -0.5 },  // 両手を広げる
+    elbows: { x: -0.9, z: 0.95, e: -1.25 } // ひじを張る
+  };
 
   function fade(g, on) {
     if (!!g.userData.faded === on) return;
@@ -481,22 +491,50 @@
       g.userData.ib.visible = p === board.states.inbounder;
     });
 
-    // 守備：ボールを向いて構え、動くときは小刻みに足を運ぶ
+    // 守備：状況（ボールを持つ人・詰める先・シュート）から、詰める・手を上げる・パスコースをふさぐ・ボックスアウトを決める
+    var D3 = window.TBDefense3D;
+    var scene = {};
+    var offenseIds = window.TBBoard.PIDS.filter(function (p) { return !!f.pos[p]; });
+    offenseIds.forEach(function (p) { scene[p] = X(f.pos[p]); });
+    var defenderIds = Object.keys(f.dpos);
+    defenderIds.forEach(function (id) { scene[id] = X(f.dpos[id]); });
+    var shotBy = f.step && f.step.shot && f.pos[f.step.shot] ? f.step.shot : null;
+    // 詰める先は、STEPが終わったときにボールを持つ人。シュートのSTEPは、ボールが離れるので誰も持たない
+    var focus = shotBy ? null : (f.st && f.st.holder && f.pos[f.st.holder] ? f.st.holder : null);
+    var shotState = !shotBy ? null : this.shot >= 1 ? { phase: "after", u: 1 } : this.shot > 0 ? { phase: "air", u: this.shot } : { phase: "before", u: 0 };
+    var moveEnd = f.moves.length && f.passes.length ? 0.55 : 1;
+    var rawU = Math.max(0, Math.min(1, f.t / moveEnd));
     Object.keys(f.dpos).forEach(function (id) {
-      var q = X(f.dpos[id]), g = place(id, q), mo = null;
-      f.dmoves.forEach(function (m) { if (m.id === id) mo = motion([m.from].concat(m.via || []).concat([m.to])); });
+      var q = X(f.dpos[id]), g = place(id, q), mo = null, mpts = null, mto = null;
+      f.dmoves.forEach(function (m) {
+        if (m.id !== id) return;
+        mpts = [m.from].concat(m.via || []).concat([m.to]);
+        mto = X(m.to);
+        mo = motion(mpts);
+      });
       var face = yaw(q, ballGround, g.rotation.y);
-      var run = mo ? mo.run : 0, far = mo && run > 0 && pathLength([m0(id), m1(id)]) > 3;
+      var run = mo ? mo.run : 0, mlen = mpts ? pathLength(mpts.map(X)) : 0;
+      var far = mo && run > 0 && mlen > 3;
       if (far) face = turn(face, mo.dir, run * 0.8);
+      var ps = { run: run * (far ? 1 : 0.5), phase: mo ? mo.dist * (far ? 3.6 : 6) : 0, crouch: far ? 0.15 : 0.4, wide: far ? 0 : 0.18, arms: far ? null : [ARMS_GUARD, ARMS_GUARD] };
+      var plan = D3.plan({
+        id: id, pos: scene, offense: offenseIds, defenders: defenderIds, focus: focus, face: face,
+        move: mpts && mlen > 0.15 ? { len: mlen, um: rawU } : null, to: mto, shooter: shotBy, shot: shotState
+      });
+      if (plan) {
+        ps = {
+          run: run * plan.run,
+          phase: mo ? mo.dist * (far || plan.kind === "closeout" ? 6 : 3.6) * plan.phase : 0,
+          crouch: plan.crouch, wide: plan.wide,
+          arms: plan.arms.map(function (n) { return DEF_ARMS[n]; })
+        };
+        if (plan.face === "rim") face = yaw(q, rim, face);
+      }
       g.rotation.y = face;
-      pose(g, { run: run * (far ? 1 : 0.5), phase: mo ? mo.dist * (far ? 3.6 : 6) : 0, crouch: far ? 0.15 : 0.4, wide: far ? 0 : 0.18, arms: far ? null : [ARMS_GUARD, ARMS_GUARD] });
+      pose(g, ps);
       g.userData.ring.visible = o.dfocus === id;
       g.userData.tag.material.map = o.dfocus === id ? g.userData.names.mine : g.userData.names.normal;
     });
-    // 守備が長い距離を動くか（走る）短い距離か（スライド）の判定用
-    function m0(id) { var r; f.dmoves.forEach(function (m) { if (m.id === id) r = X(m.from); }); return r; }
-    function m1(id) { var r; f.dmoves.forEach(function (m) { if (m.id === id) r = X(m.to); }); return r; }
-
     this.placeBall(f, X, shooter, dribble);
     this.drawPaths(board, f, k, X);
     this.setEye(board, f, X, shooter);
