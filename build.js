@@ -166,7 +166,7 @@ console.log(`✔ 原本 ${sourceFile.tactics.length} 件 ＋ 追加戦術 ${(add
 if (process.argv.includes("--dist")) {
   const ROOT = __dirname;
   const OUT = path.join(ROOT, "dist");
-  const PUBLIC_FILES = ["index.html", "style.css", "app.js", "board.js", "validate.js", "manifest.json", "board3d.js", "defense3d.js", "vendor/three.min.js", "vendor/three.LICENSE.txt"];
+  const PUBLIC_FILES = ["index.html", "style.css", "app.js", "board.js", "validate.js", "manifest.json", "board3d.js", "defense3d.js", "footwork3d.js", "vendor/three.min.js", "vendor/three.LICENSE.txt"];
   const PUBLIC_DIRS = ["icons", "data"];
   const ALLOWED_EXT = [".html", ".css", ".js", ".json", ".png", ".svg", ".webmanifest", ".txt"];
   fs.rmSync(OUT, { recursive: true, force: true });

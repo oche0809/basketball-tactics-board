@@ -239,6 +239,8 @@
   var ARMS_SHOOT = { x: -2.7, z: 0.05, e: -0.35, turn: Math.PI / 2 };  // シュート
   var ARMS_SCREEN = { x: -0.4, z: -0.24, e: -0.6 }; // スクリーン（体の前で組む）
   var ARMS_GUARD = { x: -0.35, z: 0.95, e: -0.5 };  // 守備の構え
+  var ARMS_READY = { x: -1.05, z: 0.35, e: -0.45 }; // 受ける準備（両手を少し開いて胸の前に出す）
+  function ease3(u) { return u * u * (3 - 2 * u); }
   // 守備の腕の形（defense3d.js の名前 → 角度）。swing は走るときの振り（基本の動きにまかせる）
   var DEF_ARMS = {
     swing: null,
@@ -415,6 +417,26 @@
   View.prototype.pose = function (board, k, t) {
     var self = this, o = board.opts, d = board.d;
     var f = window.TBBoard.frameAt(d, board.states, k, t, o.defenseMode || "off");
+    // 次のSTEPに進む瞬間の向きを覚える（止まったまま向きを変えるとき、なめらかに回すため）。戻る・最初からのときは覚えない
+    if (this.poseBoard !== board || this.poseK !== k) {
+      this.startFace = {};
+      if (this.poseBoard === board && t < 0.05) Object.keys(this.players).forEach(function (key) { self.startFace[key] = self.players[key].rotation.y; });
+      this.poseBoard = board;
+      this.poseK = k;
+    }
+    var FW = window.TBFootwork3D, steps = d.steps || [];
+    // 止まったまま向きを変える（ピボット）：前のSTEPの向きから、足を踏みかえながらなめらかに回る
+    function pivot(key, face, ps, still) {
+      var s0 = self.startFace && self.startFace[key];
+      if (!still || s0 === undefined || f.t >= 1) return face;
+      var g = Math.atan2(Math.sin(face - s0), Math.cos(face - s0)), u = ease3(Math.min(1, f.t / 0.45));
+      if (Math.abs(g) > 0.5 && u < 1) {
+        ps.run = Math.max(ps.run || 0, 0.3 * Math.sin(Math.PI * u));
+        ps.phase = (ps.phase || 0) + u * Math.abs(g) * 2.5;
+        ps.wide = Math.max(ps.wide || 0, 0.16);
+      }
+      return s0 + g * u;
+    }
     Object.keys(this.players).forEach(function (key) { self.players[key].visible = false; });
     function X(p) { var q = board.X(p); return [wx(q[0]), wz(q[1])]; }
     var rim = [0, 1.575];
@@ -472,6 +494,16 @@
         if (mate) face = yaw(q, X(mate), face);
         ps.wide = 0.22; ps.crouch = 0.22; ps.arms = [ARMS_SCREEN, ARMS_SCREEN];
       }
+      // 受ける準備：パスを受ける前から、ひざを曲げて手を出して待つ（動いている間は走りを優先、着いたら構える）
+      var rcv = !holds && !setting ? FW.receiving(steps, k, p) : null;
+      if (rcv && (!mv || f.um >= 0.85)) { ps.run = 0; ps.phase = 0; ps.crouch = 0.38; ps.wide = 0.12; ps.arms = [ARMS_READY, ARMS_READY]; }
+      // ジャンプストップ：ドリブルの終わりに、小さく跳んで両足でそろえて着地し、腰を落とす
+      var hop = 0;
+      if (mv && mv.type === "dribble" && f.um > 0.85 && FW.stopsAfterDribble(steps, k, p)) {
+        ps.run = 0; ps.phase = 0; ps.crouch = 0.55; ps.wide = 0.26; ps.arms = [ARMS_HOLD, ARMS_HOLD];
+        if (f.um < 1) hop = Math.sin(Math.PI * (f.um - 0.85) / 0.15) * 0.07;
+        if (holds) dribble = null;
+      }
       if (flight) {
         if (flight.pass.from === p) { face = yaw(q, X(f.pos[flight.pass.to]), face); if (flight.u < 0.5) ps.arms = [ARMS_PUSH, ARMS_PUSH]; }
         if (flight.pass.to === p) { face = yaw(q, X(f.pos[flight.pass.from]), face); if (flight.u > 0.25) ps.arms = [ARMS_CATCH, ARMS_CATCH]; }
@@ -480,8 +512,10 @@
         face = yaw(q, rim, face);
         ps.crouch = 0; ps.run = 0; ps.arms = [ARMS_SHOOT, ARMS_SHOOT];
       }
+      face = pivot("O" + p, face, ps, !mv);
       g.rotation.y = face;
       pose(g, ps);
+      g.userData.body.position.y += hop;
       // シュートは小さく跳ぶ
       var jump = p === shooter ? Math.sin(Math.PI * Math.min(1, self.shot / 0.6)) * 0.22 : 0;
       g.userData.body.position.y += jump;
@@ -530,6 +564,7 @@
         };
         if (plan.face === "rim") face = yaw(q, rim, face);
       }
+      face = pivot(id, face, ps, !mo);
       g.rotation.y = face;
       pose(g, ps);
       g.userData.ring.visible = o.dfocus === id;
